@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devis gratuit métallier Genève — METADIR SA</title>
+  <meta name="description" content="Devis métallier Genève : garde-corps, façades, structures. Estimation en quelques clics, réponse sous 48h, sans engagement. METADIR SA.">
+  <meta name="keywords" content="devis métallier Genève, devis garde-corps, devis façade métallique, devis structure métallique Genève">
+  <meta name="geo.region" content="CH-GE">
+  <meta name="geo.placename" content="Genève">
+  <link rel="canonical" href="https://www.metadir.ch/devis.html">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header header--solid">
+    <div class="container header__inner">
+      <a href="index.html" class="header__logo"><img src="assets/logo.png" alt="METADIR SA"></a>
+      <nav class="header__nav" id="nav">
+        <a href="index.html">Accueil</a>
+        <div class="dropdown">
+          <a href="services.html">Services</a>
+          <div class="dropdown__menu">
+            <a href="services/garde-corps.html">Garde-corps</a>
+            <a href="services/facades.html">Façades</a>
+            <a href="services/structures.html">Structures</a>
+          </div>
+        </div>
+        <a href="a-propos.html">À propos</a>
+        <a href="jobs.html">Jobs</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a href="devis.html" class="header__cta active"><span class="full">Demander un&nbsp;</span>devis</a>
+      <button class="header__burger" id="burger" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Wizard Fullscreen -->
+  <div class="wizard--fullscreen" id="wizard">
+
+    <!-- Step 1 - Intro -->
+    <div class="wizard__step active" data-step="1">
+      <div class="wizard__step-inner">
+        <span class="wizard__step-count">Étape 1 / 9</span>
+        <div class="wizard__step-bar" data-total="9"></div>
+        <h1 class="wizard__title">Estimez votre <span class="accent">projet</span> en quelques clics</h1>
+        <p id="wizardIntroText">Répondez à quelques questions rapides pour recevoir une réponse adaptée.</p>
+        <div class="wizard-badges">
+          <div class="wizard-badge">
+            <svg class="wizard-badge__icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="18" stroke="#fe9727" stroke-width="0.5" class="badge-circle"/>
+              <path d="M14 20l4 4 8-8" stroke="#fe9727" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="badge-check"/>
+            </svg>
+            <span>Devis gratuit</span>
+          </div>
+          <div class="wizard-badge">
+            <svg class="wizard-badge__icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="18" stroke="#fe9727" stroke-width="0.5" class="badge-circle"/>
+              <circle cx="20" cy="20" r="10" stroke="#fe9727" stroke-width="0.5" class="badge-inner"/>
+              <path d="M20 14v7l4 3" stroke="#fe9727" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="badge-hand"/>
+            </svg>
+            <span>Réponse sous 24h</span>
+          </div>
+          <div class="wizard-badge">
+            <svg class="wizard-badge__icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="18" stroke="#fe9727" stroke-width="0.5" class="badge-circle"/>
+              <path d="M15 20l-2 2m0 0l-2-2m2 2v-6a4 4 0 018 0" stroke="#fe9727" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="badge-lock" transform="translate(7,-2)"/>
+            </svg>
+            <span>Sans engagement</span>
+          </div>
+        </div>
+        <div class="wizard__actions">
+          <button type="button" class="btn btn--primary btn--lg btn-arrow wizard-next">Commencer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2 - Profil -->
+    <div class="wizard__step" data-step="2" id="wizardProfilStep">
+      <div class="wizard__step-inner">
+        <span class="wizard__step-count">Étape 2 / 9</span>
+        <div class="wizard__step-bar" data-total="9"></div>
+        <h3>Vous êtes <span class="accent">?</span></h3>
+        <p style="color: rgba(255,255,255,0.6); font-size: 0.95rem; margin-top: -8px;">Cela nous aide à adapter notre réponse à votre contexte.</p>
+        <div class="wizard__options">
+          <div class="wizard__option" data-value="particulier">Particulier</div>
+          <div class="wizard__option" data-value="architecte">Architecte / bureau d'études</div>
+          <div class="wizard__option" data-value="entreprise">Entreprise générale</div>
+          <div class="wizard__option" data-value="promoteur">Promoteur / régie</div>
+        </div>
+        <div class="wizard__actions">
+          <button type="button" class="btn btn--outline wizard-prev">Précédent</button>
+          <button type="button" class="btn btn--primary btn-arrow wizard-next">Continuer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 - Projet -->
+    <div class="wizard__step" data-step="3">
+      <div class="wizard__step-inner">
+        <span class="wizard__step-count">Étape 3 / 9</span>
+        <div class="wizard__step-bar" data-total="9"></div>
+        <h3>Quel est votre projet ?</h3>
+        <div class="wizard__options">
+          <div class="wizard__option" data-value="garde-corps">Garde-corps</div>
+          <div class="wizard__option" data-value="facade">Façade métallique</div>
+          <div class="wizard__option" data-value="structure">Structure métallique</div>
+          <div class="wizard__option" data-value="plusieurs">Plusieurs besoins</div>
+        </div>
+        <div class="wizard__actions">
+          <button type="button" class="btn btn--outline wizard-prev">Précédent</button>
+          <button type="button" class="btn btn--primary btn-arrow wizard-next">Continuer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4 - Cadre -->
+    <div class="wizard__step" data-step="4">
+      <div class="wizard__step-inner">
+        <span class="wizard__step-count">Étape 4 / 9</span>
+        <div class="wizard__step-bar" data-total="9"></div>
+        <h3>Dans quel cadre ?</h3>
+        <div class="wizard__options">
+          <div class="wizard__option" data-value="neuve">Construction neuve</div>
+          <div class="wizard__option" data-value="renovation">Rénovation</div>
+          <div class="wizard__option" data-value="extension">Extension</div>
+          <div class="wizard__option" data-value="conformite">Mise en conformité</div>
+        </div>
+        <div class="wizard__actions">
+          <button type="button" class="btn btn--outline wizard-prev">Précédent</button>
+          <button type="button" class="btn btn--primary btn-arrow wizard-next">Continuer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="wizard__step" data-step="5">
+      <div class="wizard__step-inner">
+        <span class="wizard__step-count">Étape 5 / 9</span>
+        <div class="wizard__step-bar" data-total="9"></div>
+        <h3>Quelle est la taille de votre projet ?</h3>
+        <div class="wizard__options">
+          <div class="wizard__option" data-value="petit">Petit (balcon, escalier)</div>
+          <div class="wizard__option" data-value="moyen">Moyen (immeuble, façade partielle)</div>
+          <div class="wizard__option" data-value="grand">Grand (bâtiment complet)</div>
+          <div class="wizard__option" data-value="inconnu">Je ne sais pas / Autre</div>
+        </div>
+        <div class="wizard__actions">
+          <button type="button" class="btn btn--outline wizard-prev">Précédent</button>
+          <button type="button" class="btn btn--primary btn-arrow wizard-next">Continuer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 6 -->
+    <div class="wizard__step" data-step="6">
+      <div class="wizard__step-inner">
+        <span class="wizard__step-count">Étape 6 / 9</span>
+        <div class="wizard__step-bar" data-total="9"></div>
+        <h3>Votre budget estimatif ?</h3>
+        <div class="wizard__options">
+          <div class="wizard__option" data-value="<5000">&lt; 5 000 CHF</div>
+          <div class="wizard__option" data-value="5000-15000">5 000 – 15 000 CHF</div>
+          <div class="wizard__option" data-value="15000-50000">15 000 – 50 000 CHF</div>
+          <div class="wizard__option" data-value=">50000">&gt; 50 000 CHF</div>
+          <div class="wizard__option" data-value="a-definir">À définir</div>
+        </div>
+        <div class="wizard__actions">
+          <button type="button" class="btn btn--outline wizard-prev">Précédent</button>
+          <button type="button" class="btn btn--primary btn-arrow wizard-next">Continuer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 7 -->
+    <div class="wizard__step" data-step="7">
+      <div class="wizard__step-inner">
+        <span class="wizard__step-count">Étape 7 / 9</span>
+        <div class="wizard__step-bar" data-total="9"></div>
+        <h3>Quand souhaitez-vous démarrer ?</h3>
+        <div class="wizard__options">
+          <div class="wizard__option" data-value="urgent">Urgent</div>
+          <div class="wizard__option" data-value="<1mois">&lt; 1 mois</div>
+          <div class="wizard__option" data-value="1-3mois">1 à 3 mois</div>
+          <div class="wizard__option" data-value=">3mois">&gt; 3 mois</div>
+          <div class="wizard__option" data-value="flexible">Flexible</div>
+        </div>
+        <div class="wizard__actions">
+          <button type="button" class="btn btn--outline wizard-prev">Précédent</button>
+          <button type="button" class="btn btn--primary btn-arrow wizard-next">Continuer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 8 -->
+    <div class="wizard__step" data-step="8">
+      <div class="wizard__step-inner">
+        <span class="wizard__step-count">Étape 8 / 9</span>
+        <div class="wizard__step-bar" data-total="9"></div>
+        <h3>Avez-vous des plans ou photos ?</h3>
+        <div class="wizard__options" style="grid-template-columns: 1fr 1fr;">
+          <div class="wizard__option" data-value="oui">Oui</div>
+          <div class="wizard__option" data-value="non">Non</div>
+        </div>
+        <div class="form-group" id="uploadField" style="display: none; margin-top: 24px;">
+          <label for="fichiers">Téléchargez vos fichiers</label>
+          <input type="file" id="fichiers" name="fichiers" multiple accept=".pdf,.jpg,.jpeg,.png,.dwg">
+        </div>
+        <div class="wizard__actions">
+          <button type="button" class="btn btn--outline wizard-prev">Précédent</button>
+          <button type="button" class="btn btn--primary btn-arrow wizard-next">Continuer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 9 -->
+    <div class="wizard__step" data-step="9">
+      <div class="wizard__step-inner">
+        <span class="wizard__step-count">Étape 9 / 9</span>
+        <div class="wizard__step-bar" data-total="9"></div>
+        <h3>Vos coordonnées</h3>
+        <div style="text-align: left; max-width: 480px; margin: 0 auto;">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="wizardNom">Nom *</label>
+              <input type="text" id="wizardNom" name="nom" placeholder="Votre nom" required>
+            </div>
+            <div class="form-group">
+              <label for="wizardPrenom">Prénom *</label>
+              <input type="text" id="wizardPrenom" name="prenom" placeholder="Votre prénom" required>
+            </div>
+          </div>
+          <div class="form-group" id="wizardEntrepriseField" style="display: none;">
+            <label for="wizardEntreprise">Nom de l'entreprise *</label>
+            <input type="text" id="wizardEntreprise" name="entreprise" placeholder="Ex. Bureau d'architecture XYZ">
+          </div>
+          <div class="form-group">
+            <label for="wizardEmail">Email *</label>
+            <input type="email" id="wizardEmail" name="email" placeholder="votre@email.ch" required>
+          </div>
+          <div class="form-group">
+            <label for="wizardTel">Téléphone (optionnel mais recommandé)</label>
+            <input type="tel" id="wizardTel" name="telephone" placeholder="+41 XX XXX XX XX">
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label style="display: flex; align-items: center; gap: 10px; font-weight: 300; cursor: pointer; text-transform: none; font-size: 0.85rem;">
+              <input type="checkbox" name="rappel" style="width: auto;"> Être rappelé rapidement
+            </label>
+            <label style="display: flex; align-items: center; gap: 10px; font-weight: 300; margin-top: 8px; cursor: pointer; text-transform: none; font-size: 0.85rem;">
+              <input type="checkbox" name="par-email" checked style="width: auto;"> Recevoir par email
+            </label>
+          </div>
+        </div>
+        <div class="wizard__actions">
+          <button type="button" class="btn btn--outline wizard-prev">Précédent</button>
+          <button type="button" class="btn btn--primary btn--lg wizard-submit">Recevoir mon devis</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Final screen -->
+    <div class="wizard__step" data-step="10">
+      <div class="wizard__step-inner" style="padding: 40px 0;">
+        <div style="font-size: 4rem; margin-bottom: 24px; color: var(--color-accent);">&#10003;</div>
+        <h2>C'est <span class="accent">envoyé</span> !</h2>
+        <p style="font-size: 1.1rem; max-width: 500px; margin: 20px auto 36px;">Nous revenons vers vous rapidement avec une estimation adaptée.</p>
+        <a href="a-propos.html#realisations" class="btn btn--primary btn-arrow">Voir nos réalisations</a>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/site.js"></script>
+
+  <!-- Wizard JS -->
+  <script>
+    (function() {
+      var currentStep = 1;
+      var totalSteps = 10;
+      var wizard = document.getElementById('wizard');
+      var steps = wizard.querySelectorAll('.wizard__step');
+      function showStep(n) {
+        steps.forEach(function(s) { s.classList.remove('active'); });
+        var target = wizard.querySelector('.wizard__step[data-step="' + n + '"]');
+        if (target) target.classList.add('active');
+        // Update all progress bars
+        wizard.querySelectorAll('.wizard__step-bar').forEach(function(bar) {
+          var total = parseInt(bar.dataset.total) || 9;
+          var html = '';
+          for (var i = 1; i <= total; i++) {
+            html += '<span class="wbar' + (i <= n ? ' done' : '') + '"></span>';
+          }
+          bar.innerHTML = html;
+        });
+        currentStep = n;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function shake(step) {
+        step.classList.remove('wizard__step--shake');
+        void step.offsetWidth;
+        step.classList.add('wizard__step--shake');
+      }
+
+      function validateStep(n) {
+        var step = wizard.querySelector('.wizard__step[data-step="' + n + '"]');
+        // Step 1 (intro) - no validation
+        if (n === 1) return true;
+        // Steps 2-8: must have a selected option
+        if (n >= 2 && n <= 8) {
+          var selected = step.querySelector('.wizard__option.selected');
+          if (!selected) { shake(step); return false; }
+          return true;
+        }
+        // Step 9: nom, prenom, email required (+ entreprise if pro profile)
+        if (n === 9) {
+          var nom = document.getElementById('wizardNom');
+          var prenom = document.getElementById('wizardPrenom');
+          var email = document.getElementById('wizardEmail');
+          var entreprise = document.getElementById('wizardEntreprise');
+          var required = [nom, prenom, email];
+          if (entreprise && entreprise.hasAttribute('required')) required.push(entreprise);
+          var ok = true;
+          required.forEach(function(f) {
+            if (f && f.value.trim() === '') {
+              f.style.borderColor = '#fe9727';
+              ok = false;
+            } else if (f) {
+              f.style.borderColor = '';
+            }
+          });
+          if (!ok) { shake(step); if (nom && nom.value.trim() === '') nom.focus(); }
+          return ok;
+        }
+        return true;
+      }
+
+      // Option selection
+      wizard.addEventListener('click', function(e) {
+        var option = e.target.closest('.wizard__option');
+        if (!option) return;
+        var step = option.closest('.wizard__step');
+        step.querySelectorAll('.wizard__option').forEach(function(o) { o.classList.remove('selected'); });
+        option.classList.add('selected');
+        if (step.dataset.step === '8') {
+          var upload = document.getElementById('uploadField');
+          upload.style.display = option.dataset.value === 'oui' ? 'block' : 'none';
+        }
+        // Profile step (2) toggles the company-name field on step 9
+        if (step.dataset.step === '2') {
+          toggleEntrepriseField(option.dataset.value);
+        }
+      });
+
+      // Show company-name field when the selected profile is not "particulier"
+      function toggleEntrepriseField(profileValue) {
+        var field = document.getElementById('wizardEntrepriseField');
+        var input = document.getElementById('wizardEntreprise');
+        if (!field || !input) return;
+        var showField = profileValue && profileValue !== 'particulier';
+        field.style.display = showField ? 'block' : 'none';
+        if (showField) {
+          input.setAttribute('required', 'required');
+        } else {
+          input.removeAttribute('required');
+          input.value = '';
+          input.style.borderColor = '';
+        }
+      }
+
+      // Next (with validation)
+      wizard.addEventListener('click', function(e) {
+        if (e.target.closest('.wizard-next')) {
+          if (validateStep(currentStep) && currentStep < totalSteps) {
+            showStep(currentStep + 1);
+          }
+        }
+      });
+
+      // Prev
+      wizard.addEventListener('click', function(e) {
+        if (e.target.closest('.wizard-prev')) {
+          if (currentStep > 1) showStep(currentStep - 1);
+        }
+      });
+
+      // Submit (with validation)
+      wizard.addEventListener('click', function(e) {
+        if (e.target.closest('.wizard-submit')) {
+          if (!validateStep(9)) return;
+          showStep(10);
+        }
+      });
+
+      showStep(1);
+
+      // ----- Pre-fill profile from URL (?profil=pro|particulier|architecte|entreprise|promoteur) -----
+      try {
+        var profil = new URLSearchParams(window.location.search).get('profil');
+        var intro = document.getElementById('wizardIntroText');
+        // Normalise generic values to the exact data-value of the profile step
+        var profileMap = {
+          'pro': 'architecte',
+          'architecte': 'architecte',
+          'entreprise': 'entreprise',
+          'promoteur': 'promoteur',
+          'particulier': 'particulier'
+        };
+        var profileValue = profileMap[profil];
+        if (profileValue) {
+          var step2 = document.getElementById('wizardProfilStep');
+          if (step2) {
+            var option = step2.querySelector('.wizard__option[data-value="' + profileValue + '"]');
+            if (option) {
+              step2.querySelectorAll('.wizard__option').forEach(function (o) { o.classList.remove('selected'); });
+              option.classList.add('selected');
+            }
+          }
+          toggleEntrepriseField(profileValue);
+          if (intro) {
+            if (profileValue === 'particulier') {
+              intro.innerHTML = '<strong>Vous êtes particulier</strong> — nous vous accompagnons de l\'idée à la pose, sans jargon technique.';
+            } else {
+              intro.innerHTML = '<strong>Architecte, bureau d\'études, entreprise générale</strong> — nous vous répondons avec un chiffrage et un cahier des charges technique sous 48h.';
+            }
+          }
+        }
+      } catch (e) {}
+
+      // ----- Exit confirmation -----
+      // If the user has started filling the form (past step 1) and hasn't
+      // reached the confirmation step (10), warn before leaving.
+      function isDirty() {
+        return currentStep > 1 && currentStep < 10;
+      }
+
+      // Browser-level (close tab, reload, type URL)
+      window.addEventListener('beforeunload', function(e) {
+        if (!isDirty()) return;
+        e.preventDefault();
+        e.returnValue = '';
+      });
+
+      // In-page navigation (header links, burger menu, footer, etc.)
+      // Capture phase so we run BEFORE site.js's page-transition handler.
+      var bypassConfirm = false;
+      document.addEventListener('click', function(e) {
+        if (bypassConfirm) return;
+        if (!isDirty()) return;
+        var link = e.target.closest('a');
+        if (!link) return;
+        var href = link.getAttribute('href');
+        if (!href) return;
+        if (link.target === '_blank' || link.hasAttribute('download')) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        if (href.charAt(0) === '#') return;
+        if (/^(mailto:|tel:|javascript:)/i.test(href)) return;
+        if (link.hostname && link.hostname !== window.location.hostname) return;
+        if (link.href === window.location.href) return;
+
+        // Links INSIDE the wizard itself (next/prev/submit buttons are <button>, not <a>)
+        if (link.closest('#wizard')) return;
+
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        openExitModal(link.href);
+      }, true);
+
+      function openExitModal(targetHref) {
+        var modal = document.getElementById('exitModal');
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+
+        function cleanup() {
+          modal.classList.remove('open');
+          document.body.style.overflow = '';
+          modal.querySelector('.exit-modal__confirm').removeEventListener('click', onConfirm);
+          modal.querySelector('.exit-modal__cancel').removeEventListener('click', onCancel);
+          modal.querySelector('.exit-modal__backdrop').removeEventListener('click', onCancel);
+        }
+        function onConfirm() {
+          bypassConfirm = true;
+          cleanup();
+          // Let site.js handle the page transition by re-dispatching a click
+          // — simpler: just navigate directly.
+          window.location.href = targetHref;
+        }
+        function onCancel() { cleanup(); }
+
+        modal.querySelector('.exit-modal__confirm').addEventListener('click', onConfirm);
+        modal.querySelector('.exit-modal__cancel').addEventListener('click', onCancel);
+        modal.querySelector('.exit-modal__backdrop').addEventListener('click', onCancel);
+      }
+    })();
+  </script>
+
+  <!-- Exit confirmation modal -->
+  <div id="exitModal" class="exit-modal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="exit-modal__backdrop"></div>
+    <div class="exit-modal__box">
+      <h3 id="exitModalTitle" class="exit-modal__title">Quitter la page&nbsp;?</h3>
+      <p class="exit-modal__text">Vous n'avez pas terminé votre demande de devis. Si vous quittez maintenant, les informations saisies seront perdues.</p>
+      <div class="exit-modal__actions">
+        <button type="button" class="btn btn--primary exit-modal__cancel">Rester sur la page</button>
+        <button type="button" class="btn btn--outline exit-modal__confirm">Quitter quand même</button>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .exit-modal {
+      position: fixed; inset: 0; z-index: 10000;
+      display: none; align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    .exit-modal.open { display: flex; }
+    .exit-modal__backdrop {
+      position: absolute; inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+    .exit-modal__box {
+      position: relative;
+      background: #0a0a0a;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 40px 36px;
+      max-width: 480px;
+      width: 100%;
+      color: #fff;
+      animation: exitModalIn 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    @keyframes exitModalIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .exit-modal__title {
+      font-size: 1.5rem; margin: 0 0 12px; font-weight: 500;
+    }
+    .exit-modal__text {
+      color: rgba(255, 255, 255, 0.7); line-height: 1.55;
+      margin: 0 0 28px; font-size: 0.95rem;
+    }
+    .exit-modal__actions {
+      display: flex; gap: 12px; flex-wrap: wrap;
+    }
+    .exit-modal__actions .btn { flex: 1; min-width: 160px; }
+    .exit-modal__cancel.btn {
+      background: #fe9727;
+      color: #0a0a0a;
+      --btn-color: #fe9727;
+      font-weight: 600;
+    }
+    .exit-modal__cancel.btn:hover {
+      background: #ffb04d;
+      color: #0a0a0a;
+    }
+    .exit-modal__confirm.btn {
+      color: rgba(255, 255, 255, 0.55);
+      --btn-color: rgba(255, 255, 255, 0.25);
+    }
+    .exit-modal__confirm.btn:hover {
+      color: #fff;
+      --btn-color: rgba(255, 255, 255, 0.5);
+    }
+  </style>
+
+</body>
+</html>
