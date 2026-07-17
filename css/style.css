@@ -162,6 +162,15 @@ h2 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); line-height: 1.15; }
 h3 { font-size: clamp(1.15rem, 2.2vw, 1.45rem); line-height: 1.2; }
 h4 { font-size: 0.95rem; letter-spacing: 0.02em; line-height: 1.2; }
 
+/* Titres de cartes passés en h3 (hiérarchie SEO h2 > h3) — même rendu que les anciens h4 */
+.feature-card h3,
+.contact-info__text h3,
+.app-card h3 {
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
 p {
   color: var(--text-on-light-muted);
   font-size: 1rem;
@@ -1182,6 +1191,7 @@ p {
   box-shadow: 0 0 0 4px rgba(254, 151, 39, 0.12);
 }
 
+.feature-card:hover h3,
 .feature-card:hover h4 {
   color: var(--color-accent);
 }
@@ -1262,6 +1272,7 @@ p {
   height: 32px;
 }
 
+.feature-card h3,
 .feature-card h4 {
   margin-bottom: 10px;
 }
@@ -2064,6 +2075,11 @@ p {
   gap: 16px;
 }
 
+/* Variante 3 colonnes (remplace les styles inline pour que la media query mobile reprenne la main) */
+.wizard__options--3col {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
 .wizard__option {
   padding: 22px;
   border: 0.25px solid var(--color-gray-border);
@@ -2189,6 +2205,7 @@ p {
   flex-shrink: 0;
 }
 
+.contact-info__text h3,
 .contact-info__text h4 {
   margin-bottom: 4px;
   font-size: 1rem;
@@ -2717,7 +2734,7 @@ p {
   -webkit-backdrop-filter: blur(6px);
           backdrop-filter: blur(6px);
 }
-.section--bg .feature-card h4 { color: var(--color-white); }
+.section--bg .feature-card h3, .section--bg .feature-card h4 { color: var(--color-white); }
 .section--bg .feature-card p { color: rgba(255,255,255,0.75); }
 
 /* =============================================
@@ -3453,6 +3470,7 @@ p {
   position: relative;
   z-index: 2;
 }
+.app-card h3,
 .app-card h4 {
   color: #fff;
   margin-bottom: 8px;
@@ -3904,14 +3922,15 @@ p {
     height: 70vh;
     bottom: 0;
   }
+  /* Image plus basse au repos : elle ne doit pas toucher les boutons du hero avant le scroll */
   .hero-parallax__img--back {
     width: 135%;
-    bottom: 20vh;
+    bottom: -16vh;
   }
   .hero-parallax__img--front {
     width: 55%;
     left: 0;
-    bottom: calc(20vh + 18%);
+    bottom: calc(-16vh + 18%);
   }
   .hero-parallax__title {
     font-size: 1.5rem;
@@ -3927,11 +3946,11 @@ p {
   }
   .hero-parallax__img--back {
     width: 150%;
-    bottom: 22vh;
+    bottom: -16vh;
   }
   .hero-parallax__img--front {
     width: 62%;
-    bottom: calc(22vh + 20%);
+    bottom: calc(-16vh + 20%);
   }
 }
 

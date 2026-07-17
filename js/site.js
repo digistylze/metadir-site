@@ -1221,3 +1221,55 @@
     });
   });
 })();
+
+/* =====================================================
+   ENVOI FORMSPREE (partagé par les wizards devis / contact / jobs)
+   ===================================================== */
+window.METADIR_FORM_ENDPOINT = 'https://formspree.io/f/mlgzzbyy';
+
+window.sendToFormspree = function (formData, callbacks) {
+  callbacks = callbacks || {};
+  var hasFiles = false;
+  formData.forEach(function (v) {
+    if (typeof File !== 'undefined' && v instanceof File && v.size > 0) hasFiles = true;
+  });
+
+  function post(fd) {
+    return fetch(window.METADIR_FORM_ENDPOINT, {
+      method: 'POST',
+      body: fd,
+      headers: { 'Accept': 'application/json' }
+    });
+  }
+
+  post(formData).then(function (res) {
+    if (res.ok) {
+      if (callbacks.onSuccess) callbacks.onSuccess();
+      return;
+    }
+    // Si l'envoi échoue avec des pièces jointes (plan Formspree sans upload),
+    // on retente sans les fichiers en listant seulement leurs noms.
+    if (hasFiles) {
+      var fd2 = new FormData();
+      var names = [];
+      formData.forEach(function (v, k) {
+        if (typeof File !== 'undefined' && v instanceof File) {
+          if (v.name) names.push(v.name);
+          return;
+        }
+        fd2.append(k, v);
+      });
+      if (names.length) fd2.append('fichiers-non-joints', names.join(', '));
+      post(fd2).then(function (res2) {
+        if (res2.ok) { if (callbacks.onSuccess) callbacks.onSuccess(); }
+        else if (callbacks.onError) callbacks.onError();
+      }).catch(function () {
+        if (callbacks.onError) callbacks.onError();
+      });
+      return;
+    }
+    if (callbacks.onError) callbacks.onError();
+  }).catch(function () {
+    if (callbacks.onError) callbacks.onError();
+  });
+};

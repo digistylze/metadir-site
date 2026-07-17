@@ -8,7 +8,16 @@
   <meta name="keywords" content="contact métallier Genève, devis métallerie Genève, METADIR Genève">
   <meta name="geo.region" content="CH-GE">
   <meta name="geo.placename" content="Genève">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact — METADIR SA | Métallier Genève, devis gratuit">
+  <meta property="og:description" content="Contactez METADIR SA, métallier à Genève. Devis gratuit sous 48h pour garde-corps, façades et structures métalliques. Particuliers, architectes et entreprises.">
+  <meta property="og:locale" content="fr_CH">
+  <meta property="og:url" content="https://www.metadir.ch/contact.html">
+  <meta property="og:image" content="https://www.metadir.ch/assets/img/banniere-contact.png">
   <link rel="canonical" href="https://www.metadir.ch/contact.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -232,6 +241,7 @@
                 <button type="button" class="btn btn--outline cw-prev">Pr&eacute;c&eacute;dent</button>
                 <button type="button" class="btn btn--primary cw-submit">Recevoir mon devis</button>
               </div>
+              <p id="cwSubmitError" style="display: none; color: #d97706; margin-top: 14px; font-size: 0.9rem;">Une erreur est survenue lors de l'envoi. Merci de r&eacute;essayer ou de nous &eacute;crire directement &agrave; <a href="mailto:info@metadir.ch" style="color: #d97706; text-decoration: underline;">info@metadir.ch</a>.</p>
             </div>
 
             <!-- Final screen -->
@@ -255,21 +265,21 @@
             <div class="contact-info__item">
               <div class="contact-info__icon"><img class="picto" src='assets/icons/telephone.svg' alt=""></div>
               <div class="contact-info__text">
-                <h4>Téléphone</h4>
+                <h3>Téléphone</h3>
                 <p><a href="tel:+41782078585">078 207 85 85</a></p>
               </div>
             </div>
             <div class="contact-info__item">
               <div class="contact-info__icon"><img class="picto" src='assets/icons/email.svg' alt=""></div>
               <div class="contact-info__text">
-                <h4>Email</h4>
+                <h3>Email</h3>
                 <p><a href="mailto:info@metadir.ch">info@metadir.ch</a></p>
               </div>
             </div>
             <div class="contact-info__item">
               <div class="contact-info__icon"><img class="picto" src='assets/icons/adresse.svg' alt=""></div>
               <div class="contact-info__text">
-                <h4>Adresse</h4>
+                <h3>Adresse</h3>
                 <p><a href="https://maps.google.com/?q=Chemin+des+Clochettes+16,+1206+Genève" target="_blank" rel="noopener">Chemin des Clochettes 16<br>1206 Genève</a></p>
               </div>
             </div>
@@ -329,8 +339,8 @@
         </div>
       </div>
       <div class="footer__bottom">
-        <span>&copy; 2024 METADIR SA. Tous droits réservés.</span>
-        <div class="footer__social">
+        <span>&copy; 2026 METADIR SA. Tous droits réservés.</span>
+        <!-- Réseaux sociaux masqués tant que les URLs des profils ne sont pas renseignées --><div class="footer__social" style="display: none;">
           <a href="#" aria-label="LinkedIn">in</a>
           <a href="#" aria-label="Instagram">ig</a>
         </div>
@@ -420,12 +430,45 @@
         }
       });
 
-      // Submit
+      // Submit (with validation + envoi Formspree)
+      var stepFields = { 2: 'profil', 3: 'projet', 4: 'cadre', 5: 'taille', 6: 'budget', 7: 'delai', 8: 'plans-ou-photos' };
       wizard.addEventListener('click', function(e) {
-        if (e.target.closest('.cw-submit')) {
-          if (!validateStep(9)) return;
-          showStep(10);
+        var btn = e.target.closest('.cw-submit');
+        if (!btn) return;
+        if (btn.disabled) return;
+        if (!validateStep(9)) return;
+
+        var btnLabel = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Envoi en cours…';
+        var errBox = document.getElementById('cwSubmitError');
+        if (errBox) errBox.style.display = 'none';
+
+        var fd = new FormData();
+        fd.append('_subject', 'Demande de devis — metadir.ch');
+        fd.append('formulaire', 'Demande de devis (page contact)');
+        Object.keys(stepFields).forEach(function(n) {
+          var sel = wizard.querySelector('.wizard__step[data-step="' + n + '"] .wizard__option.selected');
+          if (sel) fd.append(stepFields[n], sel.textContent.trim());
+        });
+        fd.append('nom', document.getElementById('cwNom').value.trim());
+        fd.append('prenom', document.getElementById('cwPrenom').value.trim());
+        fd.append('email', document.getElementById('cwEmail').value.trim());
+        var tel = document.getElementById('cwTel').value.trim();
+        if (tel) fd.append('telephone', tel);
+        var files = document.getElementById('cwFichiers');
+        if (files && files.files.length) {
+          Array.prototype.forEach.call(files.files, function(f) { fd.append('fichiers', f); });
         }
+
+        window.sendToFormspree(fd, {
+          onSuccess: function() { showStep(10); },
+          onError: function() {
+            btn.disabled = false;
+            btn.textContent = btnLabel;
+            if (errBox) errBox.style.display = 'block';
+          }
+        });
       });
 
       showStep(1);

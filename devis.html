@@ -8,7 +8,16 @@
   <meta name="keywords" content="devis métallier Genève, devis garde-corps, devis façade métallique, devis structure métallique Genève">
   <meta name="geo.region" content="CH-GE">
   <meta name="geo.placename" content="Genève">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Devis gratuit métallier Genève — METADIR SA">
+  <meta property="og:description" content="Devis métallier Genève : garde-corps, façades, structures. Estimation en quelques clics, réponse sous 48h, sans engagement. METADIR SA.">
+  <meta property="og:locale" content="fr_CH">
+  <meta property="og:url" content="https://www.metadir.ch/devis.html">
+  <meta property="og:image" content="https://www.metadir.ch/assets/img/garde-corps-sur-mesure.png">
   <link rel="canonical" href="https://www.metadir.ch/devis.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -260,6 +269,7 @@
           <button type="button" class="btn btn--outline wizard-prev">Précédent</button>
           <button type="button" class="btn btn--primary btn--lg wizard-submit">Recevoir mon devis</button>
         </div>
+        <p id="wizardSubmitError" style="display: none; color: #fe9727; margin-top: 16px; font-size: 0.9rem;">Une erreur est survenue lors de l'envoi. Merci de réessayer ou de nous écrire directement à <a href="mailto:info@metadir.ch" style="color: #fe9727; text-decoration: underline;">info@metadir.ch</a>.</p>
       </div>
     </div>
 
@@ -389,12 +399,49 @@
         }
       });
 
-      // Submit (with validation)
+      // Submit (with validation + envoi Formspree)
+      var stepFields = { 2: 'profil', 3: 'projet', 4: 'cadre', 5: 'taille', 6: 'budget', 7: 'delai', 8: 'plans-ou-photos' };
       wizard.addEventListener('click', function(e) {
-        if (e.target.closest('.wizard-submit')) {
-          if (!validateStep(9)) return;
-          showStep(10);
+        var btn = e.target.closest('.wizard-submit');
+        if (!btn) return;
+        if (btn.disabled) return;
+        if (!validateStep(9)) return;
+
+        var btnLabel = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Envoi en cours…';
+        var errBox = document.getElementById('wizardSubmitError');
+        if (errBox) errBox.style.display = 'none';
+
+        var fd = new FormData();
+        fd.append('_subject', 'Demande de devis — metadir.ch');
+        fd.append('formulaire', 'Demande de devis (page devis)');
+        Object.keys(stepFields).forEach(function(n) {
+          var sel = wizard.querySelector('.wizard__step[data-step="' + n + '"] .wizard__option.selected');
+          if (sel) fd.append(stepFields[n], sel.textContent.trim());
+        });
+        fd.append('nom', document.getElementById('wizardNom').value.trim());
+        fd.append('prenom', document.getElementById('wizardPrenom').value.trim());
+        var entreprise = document.getElementById('wizardEntreprise');
+        if (entreprise && entreprise.value.trim()) fd.append('entreprise', entreprise.value.trim());
+        fd.append('email', document.getElementById('wizardEmail').value.trim());
+        var tel = document.getElementById('wizardTel').value.trim();
+        if (tel) fd.append('telephone', tel);
+        fd.append('etre-rappele', wizard.querySelector('input[name="rappel"]').checked ? 'oui' : 'non');
+        fd.append('recevoir-par-email', wizard.querySelector('input[name="par-email"]').checked ? 'oui' : 'non');
+        var files = document.getElementById('fichiers');
+        if (files && files.files.length) {
+          Array.prototype.forEach.call(files.files, function(f) { fd.append('fichiers', f); });
         }
+
+        window.sendToFormspree(fd, {
+          onSuccess: function() { showStep(10); },
+          onError: function() {
+            btn.disabled = false;
+            btn.textContent = btnLabel;
+            if (errBox) errBox.style.display = 'block';
+          }
+        });
       });
 
       showStep(1);
