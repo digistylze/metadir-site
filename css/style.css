@@ -5787,3 +5787,26 @@ p {
       saturate(0.88);
   }
 }
+
+/* =============================================
+   Pages conseils : texte long lisible
+   (fermer-terrasse-balcon-geneve.html ; lien-texte
+   pour un lien placé dans un paragraphe)
+   ============================================= */
+.section.guide { padding: 100px 0; }
+.guide__body { max-width: 760px; margin: 0 auto; }
+.guide__body h2 { font-size: clamp(1.4rem, 2.6vw, 1.85rem); margin: 56px 0 18px; }
+.guide__body p { font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.1rem; }
+.guide__body .guide__lead { font-size: 1.15rem; color: var(--text-on-light); }
+.guide__list { display: flex; flex-direction: column; gap: 14px; margin: 8px 0 24px; }
+.guide__list li { position: relative; padding-left: 26px; font-size: 1.05rem; line-height: 1.75; color: var(--text-on-light-muted); }
+.guide__list li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 10px; height: 10px; background: var(--color-accent); }
+.guide__body strong { color: var(--text-on-light); font-weight: 600; }
+.guide__body a,
+.lien-texte { color: var(--text-on-light); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.guide__body a:hover,
+.lien-texte:hover { color: var(--color-accent); }
+@media (max-width: 768px) {
+  .section.guide { padding: 64px 0; }
+  .guide__body h2 { margin-top: 44px; }
+}
