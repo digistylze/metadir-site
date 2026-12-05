@@ -1,4 +1,5 @@
 {
+  "cleanUrls": true,
   "redirects": [
     {
       "source": "/index.html",
@@ -8,6 +9,66 @@
     {
       "source": "/en/index.html",
       "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/services/facades.html",
+      "destination": "/services/facades-metalliques",
+      "permanent": true
+    },
+    {
+      "source": "/services/facades",
+      "destination": "/services/facades-metalliques",
+      "permanent": true
+    },
+    {
+      "source": "/services/structures.html",
+      "destination": "/services/structures-metalliques",
+      "permanent": true
+    },
+    {
+      "source": "/services/structures",
+      "destination": "/services/structures-metalliques",
+      "permanent": true
+    },
+    {
+      "source": "/services/job-metallier.html",
+      "destination": "/jobs/metallier-serrurier",
+      "permanent": true
+    },
+    {
+      "source": "/services/job-metallier",
+      "destination": "/jobs/metallier-serrurier",
+      "permanent": true
+    },
+    {
+      "source": "/services/job-poseur.html",
+      "destination": "/jobs/poseur-monteur",
+      "permanent": true
+    },
+    {
+      "source": "/services/job-poseur",
+      "destination": "/jobs/poseur-monteur",
+      "permanent": true
+    },
+    {
+      "source": "/services/job-soudeur.html",
+      "destination": "/jobs/soudeur",
+      "permanent": true
+    },
+    {
+      "source": "/services/job-soudeur",
+      "destination": "/jobs/soudeur",
+      "permanent": true
+    },
+    {
+      "source": "/en/services/facades.html",
+      "destination": "/en/services/metal-facades",
+      "permanent": true
+    },
+    {
+      "source": "/en/services/facades",
+      "destination": "/en/services/metal-facades",
       "permanent": true
     }
   ]

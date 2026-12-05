@@ -33,6 +33,8 @@ Lot UI/UX (5.12.2026) :
 - formulaire sans ligne de confidentialité sous le bouton d'envoi ;
 - points du carrousel masqués aux lecteurs d'écran (aria-hidden) ;
 - légendes de réalisations répétées ou vagues (moins de 4 mots) ;
+- lien interne en .html (adresses propres depuis le 5.12.2026 : cleanUrls de vercel.json),
+  ancienne adresse sans redirection 308 (ANCIENNES_ADRESSES) ;
 - menu, bouton flottant, fenêtre « Quitter la page ? » et bouton d'en-tête revenus
   à leur ancien comportement (voir controler_ui).
 Le rendu (débordement, cibles tactiles, contrastes, boutons du bandeau visibles en
@@ -58,10 +60,19 @@ RACINE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).re
 SITE = "https://www.metadir.ch/"
 POIDS_MAX = 300 * 1024
 REMPLISSAGE = re.compile(r"Prénom Nom|Client satisfait|First name Last name|Satisfied client|Lorem ipsum|\bTODO\b|à compléter|XXX", re.I)
-SERVICES = ("services/garde-corps.html", "services/facades.html", "services/structures.html",
-            "en/services/railings.html", "en/services/facades.html", "en/services/steel-structures.html")
+SERVICES = ("services/garde-corps.html", "services/facades-metalliques.html", "services/structures-metalliques.html",
+            "en/services/railings.html", "en/services/metal-facades.html", "en/services/steel-structures.html")
+# anciennes adresses (avant le 5.12.2026) : redirigées en 308, avec et sans .html
+ANCIENNES_ADRESSES = {
+    "/services/facades": "/services/facades-metalliques",
+    "/services/structures": "/services/structures-metalliques",
+    "/services/job-metallier": "/jobs/metallier-serrurier",
+    "/services/job-poseur": "/jobs/poseur-monteur",
+    "/services/job-soudeur": "/jobs/soudeur",
+    "/en/services/facades": "/en/services/metal-facades",
+}
 ACCUEILS = ("index.html", "en/index.html")
-OFFRES_EMPLOI = re.compile(r"^(jobs\.html|services/job-[\w-]+\.html)$")
+OFFRES_EMPLOI = re.compile(r"^(jobs\.html|jobs/[\w-]+\.html)$")
 FRANCAIS = re.compile(r"[éèêëàâçùûôîÉÈÀ]|\b(?:le|la|les|des|du|une|et|est|pour|avec|nous|vous|votre|vos|notre|nos|sur|dans|qui|que|devis|garde-corps)\b", re.I)
 FRANCAIS_PERMIS = re.compile(r"Chemin des Clochettes|Office des autorisations de construire|Version française")
 
@@ -73,7 +84,7 @@ def erreur(page: str, message: str) -> None:
 
 
 def pages() -> list[Path]:
-    return (sorted(RACINE.glob("*.html")) + sorted((RACINE / "services").glob("*.html"))
+    return (sorted(RACINE.glob("*.html")) + sorted((RACINE / "services").glob("*.html")) + sorted((RACINE / "jobs").glob("*.html"))
             + sorted((RACINE / "en").glob("*.html")) + sorted((RACINE / "en" / "services").glob("*.html")))
 
 
@@ -83,7 +94,7 @@ def rel(p: Path) -> str:
 
 def adresse(page: Path) -> str:
     r = rel(page)
-    return SITE if r == "index.html" else SITE + "en/" if r == "en/index.html" else SITE + r
+    return SITE if r == "index.html" else SITE + "en/" if r == "en/index.html" else SITE + r.removesuffix(".html")
 
 
 def restes_francais(texte: str) -> list[str]:
@@ -155,8 +166,10 @@ def resoudre(depuis: Path, lien: str) -> Path | None:
     else:
         chemin, base = unquote(u.path), depuis.parent
     cible = (base / chemin).resolve()
-    if cible.is_dir() or chemin in ("", "/"):
+    if chemin.endswith("/") or chemin in ("", "/"):
         cible = cible / "index.html"
+    elif not cible.suffix and cible.with_name(cible.name + ".html").is_file():
+        cible = cible.with_name(cible.name + ".html")  # adresse sans .html (cleanUrls)
     return cible
 
 
@@ -232,7 +245,7 @@ def controler_ui(pages_html: dict[str, str]) -> None:
                 erreur(nom, "pied de page absent")
             else:
                 for legale in LEGALES[langue]:
-                    if 'href="' + SITE + legale + '"' not in pied:
+                    if 'href="' + adresse(RACINE / legale) + '"' not in pied:
                         erreur(nom, f"lien vers {legale} absent du pied de page")
                 if langue not in reference:
                     reference[langue] = (nom, pied)
@@ -244,7 +257,7 @@ def controler_ui(pages_html: dict[str, str]) -> None:
             erreur(nom, "champ e-mail sans contrôle (window.metadirEmailValide)")
         if re.search(r"\b(cw|wizard|job)-submit\b", s):
             mention = re.search(r'(?s)<p class="wizard__mentions">.*?</p>', s)
-            cible = "confidentialite.html" if langue == "fr" else "privacy.html"
+            cible = "/confidentialite" if langue == "fr" else "/en/privacy"
             if not mention or cible not in mention.group(0):
                 erreur(nom, f"ligne de confidentialité absente sous le bouton d'envoi (lien vers {cible})")
         if re.search(r'class="realisations-dots"[^>]*aria-hidden', s):
@@ -322,6 +335,8 @@ def main() -> int:
             cible = resoudre(page, lien)
             if cible is not None and not cible.exists():
                 erreur(nom, f"lien cassé : {lien}")
+            elif cible is not None and urlparse(lien).path.endswith(".html"):
+                erreur(nom, f"lien en .html ({lien}) : écrire l'adresse sans .html")
 
         # --- images : poids, existence, chargement
         for lien in re.findall(r"""<img\b[^>]*\bsrc=["']([^"']*)["']""", s):
@@ -395,9 +410,16 @@ def main() -> int:
     # --- redirection de /index.html
     vercel = RACINE / "vercel.json"
     config = json.loads(vercel.read_text(encoding="utf-8")) if vercel.exists() else {}
-    for source, destination in (("/index.html", "/"), ("/en/index.html", "/en/")):
-        if not any(r.get("source") == source and r.get("destination") == destination for r in config.get("redirects", [])):
+    attendues = [("/index.html", "/"), ("/en/index.html", "/en/")]
+    for ancienne, nouvelle in ANCIENNES_ADRESSES.items():
+        attendues += [(ancienne, nouvelle), (ancienne + ".html", nouvelle)]
+        if not resoudre(RACINE / "index.html", nouvelle).exists():
+            erreur("vercel.json", f"redirection vers une page absente : {nouvelle}")
+    for source, destination in attendues:
+        if not any(r.get("source") == source and r.get("destination") == destination and r.get("permanent") for r in config.get("redirects", [])):
             erreur("vercel.json", f"redirection {source} -> {destination} absente")
+    if config.get("cleanUrls") is not True:
+        erreur("vercel.json", "cleanUrls absent : les adresses sans .html renverraient 404")
 
     if erreurs:
         print(f"{len(erreurs)} défaut(s) :")

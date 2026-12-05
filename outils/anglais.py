@@ -33,8 +33,8 @@ PAGES = {
     "index.html": "en/index.html",
     "services.html": "en/services.html",
     "services/garde-corps.html": "en/services/railings.html",
-    "services/facades.html": "en/services/facades.html",
-    "services/structures.html": "en/services/steel-structures.html",
+    "services/facades-metalliques.html": "en/services/metal-facades.html",
+    "services/structures-metalliques.html": "en/services/steel-structures.html",
     "a-propos.html": "en/about.html",
     "contact.html": "en/contact.html",
     "devis.html": "en/quote.html",
@@ -70,11 +70,12 @@ def a_des_lettres(bloc: str) -> bool:
 
 
 def adresse(page: str) -> str:
-    return SITE + "/" + ("" if page == "index.html" else "en/" if page == "en/index.html" else page)
+    return SITE + chemin_public(page)
 
 
 def chemin_public(page: str) -> str:
-    return "/" if page == "index.html" else "/en/" if page == "en/index.html" else "/" + page
+    """Adresse publique d'un fichier de page : sans .html (cleanUrls de vercel.json)."""
+    return "/" if page == "index.html" else "/en/" if page == "en/index.html" else "/" + page.removesuffix(".html")
 
 
 # ---------------------------------------------------------------- dictionnaire
@@ -125,8 +126,14 @@ def resoudre(url: str, page_fr: str) -> str:
     else:
         chemin = "/" + page_fr
     cle = "index.html" if chemin in ("/", "/index.html") else chemin.lstrip("/")
+    if cle.endswith("/"):
+        cle += "index.html"
+    if not cle.endswith(".html") and (RACINE / (cle + ".html")).is_file():
+        cle += ".html"  # adresse sans .html : le fichier de la page
     if cle in PAGES:
         chemin = chemin_public(PAGES[cle])
+    elif cle.endswith(".html") and (RACINE / cle).is_file():
+        chemin = chemin_public(cle)  # page sans version anglaise (offres d'emploi)
     nouveau = urlunsplit(("", "", chemin, parts.query, parts.fragment))
     return SITE + nouveau if absolu else nouveau
 
@@ -326,7 +333,7 @@ def page_francaise(page_fr: str) -> str:
     if MARQUE_TETE[0] not in source:
         source = source.replace('  <link rel="canonical"', '  ' + MARQUE_TETE[0] + MARQUE_TETE[1] + '\n  <link rel="canonical"', 1)
     if MARQUE_BOUTON[0] not in source:
-        source = re.sub(r'(\s*)(<a href="[^"]*devis\.html" class="header__cta[ "])', r"\1" + MARQUE_BOUTON[0] + MARQUE_BOUTON[1] + r"\1\2", source, count=1)
+        source = re.sub(r'(\s*)(<a href="[^"]*devis(?:\.html)?" class="header__cta[ "])', r"\1" + MARQUE_BOUTON[0] + MARQUE_BOUTON[1] + r"\1\2", source, count=1)
     source = source.replace(MARQUE_TETE[0] + MARQUE_TETE[1], bloc_tete(page_fr))
     return source.replace(MARQUE_BOUTON[0] + MARQUE_BOUTON[1], bloc_bouton(chemin_public(PAGES[page_fr]), "en"))
 

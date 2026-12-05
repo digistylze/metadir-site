@@ -37,6 +37,7 @@ if (!/^https?:/.test(CIBLE)) {
   serveur = http.createServer((req, res) => {
     let u = decodeURIComponent(req.url.split("?")[0]);
     if (u.endsWith("/")) u += "index.html";
+    else if (!path.extname(u)) u += ".html"; // comme cleanUrls de vercel.json
     const f = path.join(racine, u);
     if (!f.startsWith(racine)) { res.writeHead(403); return res.end(); }
     fs.readFile(f, (e, b) => {
@@ -48,12 +49,12 @@ if (!/^https?:/.test(CIBLE)) {
   await new Promise((ok) => serveur.listen(0, "127.0.0.1", ok));
   BASE = `http://127.0.0.1:${serveur.address().port}`;
 }
-const PAGES = ["/", "/services.html", "/services/garde-corps.html", "/services/facades.html", "/services/structures.html",
-  "/a-propos.html", "/contact.html", "/devis.html", "/jobs.html", "/fermer-terrasse-balcon-geneve.html",
-  "/services/job-metallier.html", "/mentions-legales.html", "/confidentialite.html", "/404.html",
-  "/en/", "/en/services.html", "/en/services/railings.html", "/en/services/facades.html", "/en/services/steel-structures.html",
-  "/en/about.html", "/en/contact.html", "/en/quote.html", "/en/enclose-terrace-balcony-geneva.html",
-  "/en/legal-notice.html", "/en/privacy.html"];
+const PAGES = ["/", "/services", "/services/garde-corps", "/services/facades-metalliques", "/services/structures-metalliques",
+  "/a-propos", "/contact", "/devis", "/jobs", "/fermer-terrasse-balcon-geneve",
+  "/jobs/metallier-serrurier", "/mentions-legales", "/confidentialite", "/404",
+  "/en/", "/en/services", "/en/services/railings", "/en/services/facades-metalliques", "/en/services/steel-structures",
+  "/en/about", "/en/contact", "/en/quote", "/en/enclose-terrace-balcony-geneva",
+  "/en/legal-notice", "/en/privacy"];
 const VUES = {
   ordi: { viewport: { width: 1440, height: 900 } },
   mobile: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
@@ -243,9 +244,9 @@ async function parcours(chemin, conteneur, envoi, fin, quitter) {
   console.log(`  ${chemin} : ${clics} actions avant les coordonnées`);
   await contexte.close();
 }
-await parcours("/contact.html", "#contactWizard", ".cw-submit", "10", ".header__nav a[href*='propos']");
-await parcours("/en/quote.html", "#wizard", ".wizard-submit", "10", ".header__nav a[href*='about']");
-await parcours("/jobs.html", "#jobWizard", ".job-submit", "6", null);
+await parcours("/contact", "#contactWizard", ".cw-submit", "10", ".header__nav a[href*='propos']");
+await parcours("/en/quote", "#wizard", ".wizard-submit", "10", ".header__nav a[href*='about']");
+await parcours("/jobs", "#jobWizard", ".job-submit", "6", null);
 
 await navigateur.close();
 if (serveur) serveur.close();

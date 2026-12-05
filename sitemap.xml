@@ -9,86 +9,86 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.metadir.ch/services.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/services.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/services.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/services.html"/>
+    <loc>https://www.metadir.ch/services</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/services"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/services"/>
     <lastmod>2026-12-05</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.metadir.ch/services/garde-corps.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/services/garde-corps.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/services/railings.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/services/garde-corps.html"/>
+    <loc>https://www.metadir.ch/services/garde-corps</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/services/garde-corps"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/services/railings"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/services/garde-corps"/>
     <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.metadir.ch/services/facades.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/services/facades.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/services/facades.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/services/facades.html"/>
+    <loc>https://www.metadir.ch/services/facades-metalliques</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/services/facades-metalliques"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/services/metal-facades"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/services/facades-metalliques"/>
     <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.metadir.ch/services/structures.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/services/structures.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/services/steel-structures.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/services/structures.html"/>
+    <loc>https://www.metadir.ch/services/structures-metalliques</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/services/structures-metalliques"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/services/steel-structures"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/services/structures-metalliques"/>
     <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.metadir.ch/fermer-terrasse-balcon-geneve.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/fermer-terrasse-balcon-geneve.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/enclose-terrace-balcony-geneva.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/fermer-terrasse-balcon-geneve.html"/>
+    <loc>https://www.metadir.ch/fermer-terrasse-balcon-geneve</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/fermer-terrasse-balcon-geneve"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/enclose-terrace-balcony-geneva"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/fermer-terrasse-balcon-geneve"/>
     <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.metadir.ch/devis.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/devis.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/quote.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/devis.html"/>
+    <loc>https://www.metadir.ch/devis</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/devis"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/quote"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/devis"/>
     <lastmod>2026-12-05</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.metadir.ch/contact.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/contact.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/contact.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/contact.html"/>
+    <loc>https://www.metadir.ch/contact</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/contact"/>
     <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.metadir.ch/a-propos.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/a-propos.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/about.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/a-propos.html"/>
+    <loc>https://www.metadir.ch/a-propos</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/a-propos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/a-propos"/>
     <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.metadir.ch/jobs.html</loc>
+    <loc>https://www.metadir.ch/jobs</loc>
     <lastmod>2026-12-05</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.metadir.ch/services/job-metallier.html</loc>
+    <loc>https://www.metadir.ch/jobs/metallier-serrurier</loc>
     <lastmod>2026-12-05</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.metadir.ch/services/job-poseur.html</loc>
+    <loc>https://www.metadir.ch/jobs/poseur-monteur</loc>
     <lastmod>2026-12-05</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.metadir.ch/services/job-soudeur.html</loc>
+    <loc>https://www.metadir.ch/jobs/soudeur</loc>
     <lastmod>2026-12-05</lastmod>
     <priority>0.5</priority>
   </url>
@@ -101,66 +101,66 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.metadir.ch/en/services.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/services.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/services.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/services.html"/>
+    <loc>https://www.metadir.ch/en/services</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/services"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/services"/>
     <lastmod>2026-12-05</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.metadir.ch/en/services/railings.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/services/garde-corps.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/services/railings.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/services/garde-corps.html"/>
+    <loc>https://www.metadir.ch/en/services/railings</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/services/garde-corps"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/services/railings"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/services/garde-corps"/>
     <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.metadir.ch/en/services/facades.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/services/facades.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/services/facades.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/services/facades.html"/>
+    <loc>https://www.metadir.ch/en/services/metal-facades</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/services/facades-metalliques"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/services/metal-facades"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/services/facades-metalliques"/>
     <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.metadir.ch/en/services/steel-structures.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/services/structures.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/services/steel-structures.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/services/structures.html"/>
+    <loc>https://www.metadir.ch/en/services/steel-structures</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/services/structures-metalliques"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/services/steel-structures"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/services/structures-metalliques"/>
     <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.metadir.ch/en/enclose-terrace-balcony-geneva.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/fermer-terrasse-balcon-geneve.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/enclose-terrace-balcony-geneva.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/fermer-terrasse-balcon-geneve.html"/>
+    <loc>https://www.metadir.ch/en/enclose-terrace-balcony-geneva</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/fermer-terrasse-balcon-geneve"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/enclose-terrace-balcony-geneva"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/fermer-terrasse-balcon-geneve"/>
     <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.metadir.ch/en/quote.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/devis.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/quote.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/devis.html"/>
+    <loc>https://www.metadir.ch/en/quote</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/devis"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/quote"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/devis"/>
     <lastmod>2026-12-05</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.metadir.ch/en/contact.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/contact.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/contact.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/contact.html"/>
+    <loc>https://www.metadir.ch/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/contact"/>
     <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.metadir.ch/en/about.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/a-propos.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/about.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/a-propos.html"/>
+    <loc>https://www.metadir.ch/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.metadir.ch/a-propos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.metadir.ch/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.metadir.ch/a-propos"/>
     <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
