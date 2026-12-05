@@ -36,6 +36,8 @@ Lot UI/UX (5.12.2026) :
 - titre de page indexable sans « Genève » (« Geneva » en anglais) ;
 - lien interne en .html (adresses propres depuis le 5.12.2026 : cleanUrls de vercel.json),
   ancienne adresse sans redirection 308 (ANCIENNES_ADRESSES) ;
+- chemin relatif (css/…, ../assets/…) : cleanUrls sert aussi /a-propos/ (barre finale),
+  où un chemin relatif ne se charge plus et la page perd sa mise en forme ;
 - menu, bouton flottant, fenêtre « Quitter la page ? » et bouton d'en-tête revenus
   à leur ancien comportement (voir controler_ui).
 Le rendu (débordement, cibles tactiles, contrastes, boutons du bandeau visibles en
@@ -341,6 +343,15 @@ def main() -> int:
                 erreur(nom, f"lien cassé : {lien}")
             elif cible is not None and urlparse(lien).path.endswith(".html"):
                 erreur(nom, f"lien en .html ({lien}) : écrire l'adresse sans .html")
+
+        # --- chemins relatifs : cassés sur l'adresse à barre finale (/a-propos/) que sert cleanUrls
+        # entre guillemets ou entre apostrophes (src='…' : 30 icônes y avaient échappé)
+        chemins = [(a, v) for a, _, v in re.findall(r'''\b(href|src|action|poster|data-bg|data-src)=(["'])(.*?)\2''', s)]
+        chemins += [("url()", u) for u in re.findall(r"url\(['\"]?([^'\")]+)", s)]
+        chemins += [("srcset", p.split()[0]) for _, v in re.findall(r'''\bsrcset=(["'])(.*?)\1''', s) for p in v.split(",") if p.strip()]
+        for attr, chemin in chemins:
+            if chemin.strip() and not re.match(r"(/|#|\?|[a-z][a-z0-9+.-]*:)", chemin.strip(), re.I):
+                erreur(nom, f"chemin relatif {attr} « {chemin} » : écrire un chemin absolu (/{chemin.lstrip('./')})")
 
         # --- images : poids, existence, chargement
         for lien in re.findall(r"""<img\b[^>]*\bsrc=["']([^"']*)["']""", s):

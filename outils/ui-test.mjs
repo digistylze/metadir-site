@@ -36,8 +36,9 @@ if (!/^https?:/.test(CIBLE)) {
     ".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png", ".json": "application/json", ".xml": "application/xml" };
   serveur = http.createServer((req, res) => {
     let u = decodeURIComponent(req.url.split("?")[0]);
-    if (u.endsWith("/")) u += "index.html";
-    else if (!path.extname(u)) u += ".html"; // comme cleanUrls de vercel.json
+    // comme cleanUrls de vercel.json : /a-propos et /a-propos/ servent a-propos.html
+    if (u.endsWith("/")) u = fs.existsSync(path.join(racine, u, "index.html")) || u === "/" ? u + "index.html" : u.slice(0, -1) + ".html";
+    else if (!path.extname(u)) u += ".html";
     const f = path.join(racine, u);
     if (!f.startsWith(racine)) { res.writeHead(403); return res.end(); }
     fs.readFile(f, (e, b) => {
@@ -54,7 +55,9 @@ const PAGES = ["/", "/services", "/services/garde-corps", "/services/facades-met
   "/jobs/metallier-serrurier", "/mentions-legales", "/confidentialite", "/404",
   "/en/", "/en/services", "/en/services/railings", "/en/services/metal-facades", "/en/services/steel-structures",
   "/en/about", "/en/contact", "/en/quote", "/en/enclose-terrace-balcony-geneva",
-  "/en/legal-notice", "/en/privacy"];
+  "/en/legal-notice", "/en/privacy",
+  // adresses à barre finale : servies aussi par cleanUrls, la mise en forme doit suivre
+  "/a-propos/", "/services/garde-corps/", "/jobs/soudeur/"];
 const VUES = {
   ordi: { viewport: { width: 1440, height: 900 } },
   mobile: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
@@ -82,6 +85,11 @@ for (const [vue, options] of Object.entries(VUES)) {
     await interceptionFormspree(page);
     const erreursJs = [];
     page.on("pageerror", (e) => erreursJs.push(e.message));
+    const introuvables = [];
+    page.on("response", (r) => {
+      const u = new URL(r.url());
+      if (u.origin === new URL(BASE).origin && r.status() >= 400 && r.request().resourceType() !== "document") introuvables.push(`${u.pathname} (${r.status()})`);
+    });
     await page.goto(BASE + chemin, { waitUntil: "load" });
     await page.waitForTimeout(1000);
     const m = await page.evaluate((vue) => {
@@ -128,6 +136,7 @@ for (const [vue, options] of Object.entries(VUES)) {
     if (m.petitsTextes.length) defaut(vue, chemin, "texte de moins de 12 px : " + m.petitsTextes.join(" ; "));
     if (m.bandeauCache.length) defaut(vue, chemin, "boutons du bandeau encore cachés après 1 s : " + m.bandeauCache.join(" ; "));
     if (erreursJs.length) defaut(vue, chemin, "erreur JavaScript : " + erreursJs.join(" ; "));
+    if (introuvables.length) defaut(vue, chemin, "ressource introuvable : " + [...new Set(introuvables)].slice(0, 6).join(" ; "));
     await page.addScriptTag({ content: AXE });
     const graves = await page.evaluate(async () => {
       const r = await axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"], resultTypes: ["violations"] });

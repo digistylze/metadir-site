@@ -1174,7 +1174,7 @@ function metadirT(fr, en) { return METADIR_EN ? en : fr; }
   if (document.querySelector('.fab')) return;
 
   var path = (window.location.pathname || '').toLowerCase();
-  if (/\/(contact|devis|quote)(\.html?)?$/.test(path)) return;
+  if (/\/(contact|devis|quote)(\.html?)?\/?$/.test(path)) return;
 
   var PHONE = '+41782078585';
   var PHONE_DISPLAY = '078 207 85 85';
