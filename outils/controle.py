@@ -27,7 +27,7 @@ Lot UI/UX (5.12.2026) :
 - menu mobile sans bouton devis ni téléphone (header__nav-actions) ;
 - pied de page différent d'une page à l'autre (un seul pied par langue, sauf le
   formulaire de devis plein écran) ou sans liens Mentions légales / Confidentialité ;
-- pages légales absentes (FR et EN) ;
+- pages légales absentes (FR et EN), ou mentions légales sans numéro IDE ;
 - choix de formulaire écrits en <div> (inutilisables au clavier : <button type="button">) ;
 - champ e-mail sans contrôle (window.metadirEmailValide de js/site.js) ;
 - formulaire sans ligne de confidentialité sous le bouton d'envoi ;
@@ -212,6 +212,9 @@ def controler_ui(pages_html: dict[str, str]) -> None:
         for nom in langue:
             if nom not in pages_html:
                 erreur(nom, "page légale absente")
+    for nom in ("mentions-legales.html", "en/legal-notice.html"):
+        if nom in pages_html and not re.search(r"CHE-\d{3}\.\d{3}\.\d{3}", pages_html[nom]):
+            erreur(nom, "numéro IDE (CHE-xxx.xxx.xxx) absent des mentions légales")
     reference: dict[str, tuple[str, str]] = {}
     for nom, s in pages_html.items():
         langue = "en" if nom.startswith("en/") else "fr"

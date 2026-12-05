@@ -62,9 +62,11 @@ const defauts = [];
 const defaut = (vue, page, message) => defauts.push(`${vue} ${page} : ${message}`);
 const navigateur = await chromium.launch({ channel: "chrome" });
 
-function interceptionFormspree(page) {
+// Interception posée (await) AVANT toute navigation : sur le site en ligne, aucun
+// envoi de test ne doit partir chez le client.
+async function interceptionFormspree(page) {
   const envois = [];
-  page.route("**/formspree.io/**", (route) => {
+  await page.route("**/formspree.io/**", (route) => {
     envois.push(route.request().url());
     route.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true,"next":"/thanks"}' });
   });
@@ -76,7 +78,7 @@ for (const [vue, options] of Object.entries(VUES)) {
   const contexte = await navigateur.newContext({ ...options, locale: "fr-CH" });
   for (const chemin of PAGES) {
     const page = await contexte.newPage();
-    interceptionFormspree(page);
+    await interceptionFormspree(page);
     const erreursJs = [];
     page.on("pageerror", (e) => erreursJs.push(e.message));
     await page.goto(BASE + chemin, { waitUntil: "load" });
@@ -171,7 +173,7 @@ for (const [vue, options] of Object.entries(VUES)) {
 async function parcours(chemin, conteneur, envoi, fin, quitter) {
   const contexte = await navigateur.newContext({ ...VUES.ordi, locale: "fr-CH" });
   const page = await contexte.newPage();
-  const envois = interceptionFormspree(page);
+  const envois = await interceptionFormspree(page);
   await page.goto(BASE + chemin, { waitUntil: "load" });
   await page.waitForTimeout(500);
   const actif = () => page.evaluate((c) => document.querySelector(`${c} .wizard__step.active`)?.dataset.step, conteneur);
