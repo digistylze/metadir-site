@@ -52,7 +52,7 @@ if (!/^https?:/.test(CIBLE)) {
 const PAGES = ["/", "/services", "/services/garde-corps", "/services/facades-metalliques", "/services/structures-metalliques",
   "/a-propos", "/contact", "/devis", "/jobs", "/fermer-terrasse-balcon-geneve",
   "/jobs/metallier-serrurier", "/mentions-legales", "/confidentialite", "/404",
-  "/en/", "/en/services", "/en/services/railings", "/en/services/facades-metalliques", "/en/services/steel-structures",
+  "/en/", "/en/services", "/en/services/railings", "/en/services/metal-facades", "/en/services/steel-structures",
   "/en/about", "/en/contact", "/en/quote", "/en/enclose-terrace-balcony-geneva",
   "/en/legal-notice", "/en/privacy"];
 const VUES = {

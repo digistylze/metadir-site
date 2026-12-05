@@ -33,6 +33,7 @@ Lot UI/UX (5.12.2026) :
 - formulaire sans ligne de confidentialité sous le bouton d'envoi ;
 - points du carrousel masqués aux lecteurs d'écran (aria-hidden) ;
 - légendes de réalisations répétées ou vagues (moins de 4 mots) ;
+- titre de page indexable sans « Genève » (« Geneva » en anglais) ;
 - lien interne en .html (adresses propres depuis le 5.12.2026 : cleanUrls de vercel.json),
   ancienne adresse sans redirection 308 (ANCIENNES_ADRESSES) ;
 - menu, bouton flottant, fenêtre « Quitter la page ? » et bouton d'en-tête revenus
@@ -308,6 +309,9 @@ def main() -> int:
         if not noindex:
             for p in problemes_titre(titre) + problemes_description(description):
                 erreur(nom, p)
+            ville = "Geneva" if nom.startswith("en/") else "Genève"
+            if ville not in titre:
+                erreur(nom, f"titre sans « {ville} » (recherches locales : la ville se voit dans le résultat Google)")
             if titre in titres:
                 erreur(nom, f"titre identique à {titres[titre]}")
             if description and description in descriptions:
