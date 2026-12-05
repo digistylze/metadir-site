@@ -217,16 +217,33 @@ function metadirT(fr, en) { return METADIR_EN ? en : fr; }
     var burger = document.getElementById('burger') || document.getElementById('burgerBtn');
     var nav = document.getElementById('nav') || document.getElementById('mainNav');
     if (burger && nav) {
+      burger.setAttribute('aria-controls', nav.id || 'mainNav');
+      burger.setAttribute('aria-expanded', 'false');
+      var setMenu = function (open) {
+        nav.classList.toggle('open', open);
+        burger.classList.toggle('active', open);
+        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        burger.setAttribute('aria-label', open ? metadirT('Fermer le menu', 'Close menu') : metadirT('Ouvrir le menu', 'Open menu'));
+      };
+      setMenu(false);
       burger.addEventListener('click', function () {
-        nav.classList.toggle('open');
-        burger.classList.toggle('active');
+        setMenu(!nav.classList.contains('open'));
       });
       nav.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', function () {
-          nav.classList.remove('open');
-          burger.classList.remove('active');
-        });
+        link.addEventListener('click', function () { setMenu(false); });
       });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && nav.classList.contains('open')) {
+          setMenu(false);
+          burger.focus();
+        }
+      });
+      // Menu en ligne dès 1100 px : on referme le panneau mobile
+      if (window.matchMedia) {
+        var mqNav = window.matchMedia('(min-width: 1100px)');
+        var onNav = function () { if (mqNav.matches) setMenu(false); };
+        if (mqNav.addEventListener) mqNav.addEventListener('change', onNav);
+      }
     }
 
     /* Header scroll: transparent -> solid */
@@ -532,7 +549,7 @@ function metadirT(fr, en) { return METADIR_EN ? en : fr; }
         setTimeout(function () {
           transitionOverlay.classList.remove('is-animated');
           transitionOverlay.classList.remove('is-leave');
-        }, 800);
+        }, 400);
       }
 
       // Intercept internal link clicks
@@ -559,7 +576,7 @@ function metadirT(fr, en) { return METADIR_EN ? en : fr; }
         // Navigate after the slide-in finishes
         setTimeout(function () {
           window.location.href = link.href;
-        }, 600);
+        }, 250);
       });
 
       // Fix : when the user navigates back (browser back button), the page may
@@ -1135,15 +1152,13 @@ function metadirT(fr, en) { return METADIR_EN ? en : fr; }
       };
       // Inner pages (everything except the home parallax hero) auto-reveal
       // the subtitle + CTAs shortly after the title animation — no scroll needed.
-      var isHomepageParallax = !!document.querySelector('.hero-parallax');
+      // Lot UI/UX : visibles tout de suite sur toutes les pages (fondu court),
+      // sans attendre le défilement (l'accueil attendait jusqu'à 3,5 s).
       if (window.pageYOffset > 5) {
         revealHeroContent();
-      } else if (!isHomepageParallax) {
-        // Auto-reveal shortly after the title whisper animation starts
-        setTimeout(revealHeroContent, 1100);
       } else {
         window.addEventListener('scroll', onFirstScroll, { passive: true });
-        setTimeout(revealHeroContent, 3500);
+        setTimeout(revealHeroContent, 120);
       }
     }
 
@@ -1159,7 +1174,7 @@ function metadirT(fr, en) { return METADIR_EN ? en : fr; }
   if (document.querySelector('.fab')) return;
 
   var path = (window.location.pathname || '').toLowerCase();
-  if (/\/(contact|devis)(\.html?)?$/.test(path)) return;
+  if (/\/(contact|devis|quote)(\.html?)?$/.test(path)) return;
 
   var PHONE = '+41782078585';
   var PHONE_DISPLAY = '078 207 85 85';
@@ -1323,4 +1338,136 @@ window.sendToFormspree = function (formData, callbacks) {
     });
   }, { rootMargin: '600px 0px' });
   Array.prototype.forEach.call(els, function (el) { io.observe(el); });
+})();
+
+/* =====================================================
+   FORMULAIRES (devis, contact, candidature) — lot UI/UX du 5.12.2026
+   - les choix sont de vrais boutons (clavier) : état annoncé par aria-pressed ;
+   - un choix unique fait passer seul à l'étape suivante (sauf data-sans-suite) ;
+   - e-mail contrôlé avant l'envoi, message sous le champ (metadirEmailValide) ;
+   - fenêtre « Quitter la page ? » : focus dedans, Échap pour rester.
+   ===================================================== */
+(function formulaires() {
+  document.addEventListener('click', function (e) {
+    var opt = e.target.closest && e.target.closest('.wizard__option');
+    if (!opt) return;
+    var step = opt.closest('.wizard__step');
+    if (!step) return;
+    // Les gestionnaires des pages (sur le formulaire) ont déjà marqué le choix
+    Array.prototype.forEach.call(step.querySelectorAll('.wizard__option'), function (o) {
+      o.setAttribute('aria-pressed', o.classList.contains('selected') ? 'true' : 'false');
+    });
+    if (opt.classList.contains('job-multi') || opt.hasAttribute('data-sans-suite')) return;
+    setTimeout(function () {
+      if (!step.classList.contains('active') || !opt.classList.contains('selected')) return;
+      var suite = step.querySelector('.wizard-next, .cw-next, .job-next');
+      if (suite) suite.click();
+    }, 260);
+  });
+
+  // État initial des boutons de choix (y compris un profil prérempli par l'adresse)
+  function etatInitial() {
+    Array.prototype.forEach.call(document.querySelectorAll('.wizard__option'), function (o) {
+      o.setAttribute('aria-pressed', o.classList.contains('selected') ? 'true' : 'false');
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', etatInitial);
+  else setTimeout(etatInitial, 0);
+
+  window.metadirEmailValide = function (champ) {
+    if (!champ) return true;
+    var valeur = champ.value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valeur);
+    var id = champ.id + 'Erreur';
+    var msg = document.getElementById(id);
+    if (!ok) {
+      if (!msg) {
+        msg = document.createElement('span');
+        msg.id = id;
+        msg.className = 'champ-erreur';
+        msg.setAttribute('role', 'alert');
+        champ.insertAdjacentElement('afterend', msg);
+      }
+      msg.textContent = valeur
+        ? metadirT('Adresse e-mail invalide (exemple : nom@domaine.ch).', 'Invalid email address (example: name@domain.com).')
+        : metadirT('Indiquez votre adresse e-mail.', 'Please enter your email address.');
+      champ.setAttribute('aria-invalid', 'true');
+      champ.setAttribute('aria-describedby', id);
+    } else {
+      if (msg) msg.remove();
+      champ.removeAttribute('aria-invalid');
+      champ.removeAttribute('aria-describedby');
+    }
+    return ok;
+  };
+
+  // E-mail signalé invalide : le message disparaît dès que l'adresse est correcte
+  document.addEventListener('input', function (e) {
+    var champ = e.target;
+    if (champ && champ.type === 'email' && champ.getAttribute('aria-invalid') === 'true') window.metadirEmailValide(champ);
+  });
+
+  // Fenêtre « Quitter la page ? » (écrite après ce script : branchée une fois la page lue)
+  function brancherModale() {
+  var modale = document.getElementById('exitModal');
+  if (modale && 'MutationObserver' in window) {
+    var avant = null;
+    new MutationObserver(function () {
+      var ouverte = modale.classList.contains('open');
+      if (ouverte && !avant) {
+        avant = document.activeElement;
+        var rester = modale.querySelector('.exit-modal__cancel');
+        if (rester) setTimeout(function () { rester.focus(); }, 30);
+      } else if (!ouverte && avant) {
+        if (avant.focus) avant.focus();
+        avant = null;
+      }
+    }).observe(modale, { attributes: true, attributeFilter: ['class'] });
+    document.addEventListener('keydown', function (e) {
+      if (!modale.classList.contains('open')) return;
+      if (e.key === 'Escape') {
+        var rester = modale.querySelector('.exit-modal__cancel');
+        if (rester) rester.click();
+      } else if (e.key === 'Tab') {
+        var boutons = modale.querySelectorAll('button, a[href]');
+        if (!boutons.length) return;
+        var premier = boutons[0], dernier = boutons[boutons.length - 1];
+        if (e.shiftKey && document.activeElement === premier) { e.preventDefault(); dernier.focus(); }
+        else if (!e.shiftKey && document.activeElement === dernier) { e.preventDefault(); premier.focus(); }
+      }
+    });
+  }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', brancherModale);
+  else brancherModale();
+})();
+
+/* ---------- Bandes qui défilent de côté : atteignables au clavier ----------
+   (réalisations, applications, cartes en carrousel sur mobile) */
+(function bandesDefilantes() {
+  var bandes = document.querySelectorAll('.portfolio-track, .realisations, .app-grid, .grid--3, .grid--4');
+  if (!bandes.length) return;
+  function maj() {
+    Array.prototype.forEach.call(bandes, function (b) {
+      var defile = b.scrollWidth > b.clientWidth + 4 && getComputedStyle(b).overflowX !== 'visible';
+      if (defile) {
+        if (!b.hasAttribute('tabindex')) {
+          b.setAttribute('tabindex', '0');
+          b.setAttribute('role', 'region');
+          var section = b.closest('section');
+          var titre = section && section.querySelector('h2');
+          b.setAttribute('aria-label', (titre ? titre.textContent.replace(/\s+/g, ' ').trim() + ' — ' : '') + metadirT('faire défiler', 'scroll'));
+          b.dataset.bandeClavier = '1';
+        }
+      } else if (b.dataset.bandeClavier) {
+        b.removeAttribute('tabindex');
+        b.removeAttribute('role');
+        b.removeAttribute('aria-label');
+        delete b.dataset.bandeClavier;
+      }
+    });
+  }
+  maj();
+  window.addEventListener('load', maj);
+  window.addEventListener('resize', function () { clearTimeout(maj.t); maj.t = setTimeout(maj, 200); });
 })();

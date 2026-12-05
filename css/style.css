@@ -5842,3 +5842,269 @@ p {
   .section.guide { padding: 64px 0; }
   .guide__body h2 { margin-top: 44px; }
 }
+
+/* =============================================
+   LOT UI/UX (5.12.2026) — lisibilité, conversion, accessibilité.
+   Contrôlé par outils/controle.py et outils/ui-test.mjs.
+   ============================================= */
+
+/* --- Orange lisible : foncé sur fond clair, vif sur fond sombre ---
+   #fe9727 sur blanc = 2,2:1 (illisible pour du texte). Sur fond clair,
+   le texte orange passe à #a65200 (5,5:1 sur blanc, 4,6:1 sur #ececec) et les
+   mots orange des titres à #c45f00 (≥ 3,5:1, grand texte). Les conteneurs
+   sombres gardent l'orange de la marque. Un nouveau bloc sombre qui contient
+   de l'orange doit être ajouté à la liste ci-dessous (outils/ui-test.mjs le signale). */
+:root { --color-orange: #fe9727; }
+body {
+  --color-accent: #a65200;
+  --color-accent-hover: #8a4400;
+  --accent-titre: #c45f00;
+}
+.header, .header__nav, .footer, .hero, .hero-parallax, .cta-banner,
+.process-section, .section--bg, .section--dark, .section--realisations,
+.section--stats, .brand-moment, .home-service, .engagement, .realisation,
+.portfolio-item, .app-card, .lightbox, .fab, .page-transition {
+  --color-accent: #fe9727;
+  --color-accent-hover: #ffae54;
+  --accent-titre: #fe9727;
+}
+h1 .accent, h2 .accent, h3 .accent, h4 .accent,
+.section-title .accent .word,
+.banner-title .accent .word,
+.cta-banner h2 .accent .word,
+.services-showcase__title .accent .word,
+.engagements__title-accent .word,
+.engagements__title-accent {
+  color: var(--accent-titre);
+}
+
+/* --- Bouton principal : orange plein, texte noir (9,7:1) ---
+   Les coins restent dessinés (en sombre) ; les boutons secondaires gardent
+   le seul contour à coins. */
+.btn--primary,
+.header__cta {
+  --btn-color: rgba(17, 17, 17, 0.5);
+  background-color: var(--color-orange);
+  color: #111111;
+  font-weight: 500;
+}
+.btn--primary:hover,
+.header__cta:hover {
+  --btn-color: #111111;
+  background-color: #ffae54;
+  color: #111111;
+}
+/* Le libellé « Demander un » + « devis » formait deux éléments espacés de 10 px */
+.header__cta { gap: 0; font-size: 0.75rem; }
+.header__cta::after { margin-left: 10px; }
+@media (max-width: 640px) {
+  .header__cta { min-height: 44px; padding: 10px 14px; font-size: 0.75rem; letter-spacing: 0.08em; }
+}
+
+/* --- En-tête au défilement : fond noir plein (gris translucide sur fond clair avant) --- */
+.header.scrolled::before,
+.header.header--solid::before {
+  background: rgba(10, 10, 10, 0.94);
+}
+
+/* --- Cibles tactiles d'au moins 44 px --- */
+.header__burger { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+.header__lang { padding: 13px 8px; }
+.header__nav > a,
+.header__nav .dropdown > a { padding: 11px 0; }
+.header__nav { gap: 6px; }
+.dropdown__menu { margin-top: 4px; }
+.dropdown__menu a { padding: 12px 0; font-size: 0.8rem; }
+.footer__col a { padding: 10px 0; }
+.realisations-dots,
+.app-dots { gap: 0; }
+.realisations-dots button,
+.app-dots button {
+  box-sizing: content-box;
+  padding: 8px;
+  background-clip: content-box;
+}
+.mat-toggle { width: 32px; height: 32px; }
+
+/* --- Menu mobile : accès direct au devis et au téléphone --- */
+.header__nav-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.header__nav .header__nav-actions a { padding: 0; }
+.header__nav .header__nav-actions a::after { display: none; }
+.header__nav-actions .btn { width: 100%; }
+.header__nav-tel { color: #ffffff !important; font-size: 1rem !important; text-transform: none !important; padding: 12px 0 !important; }
+
+/* --- Menu visible en ligne sur ordinateur (caché derrière le burger avant) --- */
+@media (min-width: 1100px) {
+  .header__nav {
+    position: static;
+    transform: none;
+    width: auto;
+    background: none;
+    border: 0;
+    padding: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 30px;
+    margin-left: 56px;
+    transition: none;
+  }
+  .header__nav > a,
+  .header__nav .dropdown > a { font-size: 0.78rem; color: rgba(255, 255, 255, 0.82); padding: 12px 0; }
+  .header__nav-actions,
+  .header__burger { display: none; }
+  .dropdown__menu {
+    position: absolute;
+    top: 100%;
+    left: -24px;
+    min-width: 260px;
+    margin-top: 0;
+    padding: 12px 24px;
+    background: #0a0a0a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  }
+  .dropdown:hover .dropdown__menu,
+  .dropdown:focus-within .dropdown__menu { opacity: 1; visibility: visible; transform: none; }
+  .header__lang { margin-left: auto; }
+}
+
+/* --- Tailles de texte minimales (10,4 à 11,2 px avant) --- */
+.btn--sm { font-size: 0.75rem; }
+.section-label { font-size: 0.75rem; }
+.fab__label { font-size: 12.5px; }
+.footer__bottom { color: #8a8a8a; } /* 5,7:1 sur le noir (3,8:1 avant) */
+
+/* --- Bandeau : sous-titre et boutons visibles tout de suite --- */
+.js-reveal .hero-content-pending.hero-content-ready {
+  transition-duration: 0.55s, 0.55s;
+}
+
+/* --- Transition entre les pages : 0,25 s au lieu de 0,65 s --- */
+.page-transition.is-animated { transition-duration: 0.25s; }
+
+/* --- Clavier : focus visible partout, lien d'évitement --- */
+:focus-visible { outline: 2px solid var(--color-orange); outline-offset: 3px; }
+.lien-evitement {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 100001;
+  padding: 12px 20px;
+  background: var(--color-orange);
+  color: #111111;
+  font-weight: 600;
+}
+.lien-evitement:focus { top: 16px; }
+
+/* --- Formulaires : options en vrais boutons, erreurs sous le champ --- */
+button.wizard__option {
+  width: 100%;
+  font: inherit;
+  font-weight: 300;
+  color: inherit;
+  background: transparent;
+  line-height: 1.4;
+}
+.wizard__facultatif { font-size: 0.6em; font-weight: 400; color: var(--text-on-light-tertiary); white-space: nowrap; }
+.champ-erreur { display: block; margin-top: 6px; font-size: 0.85rem; color: #b42318; }
+.form-group input[aria-invalid="true"] { border-color: #b42318 !important; }
+.wizard__mentions { margin-top: 16px; font-size: 0.8rem; line-height: 1.5; color: var(--text-on-light-tertiary); }
+.wizard__mentions a { color: inherit; text-decoration: underline; }
+.wizard__entete { margin-bottom: 28px; }
+
+/* --- Page contact : bandeau réduit, moyens de contact visibles d'entrée --- */
+.hero--court { min-height: 62vh; }
+.hero__contacts { margin-top: 28px; }
+@media (max-width: 768px) {
+  .hero--court { min-height: auto; padding-top: calc(var(--header-height) + 48px); padding-bottom: 40px; }
+  .hero--court .hero__scroll { display: none; }
+  .hero__contacts .btn { flex: 1 1 100%; }
+}
+
+/* --- Pied de page commun --- */
+.footer__brand .btn { margin-top: 24px; }
+.footer__legal { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; }
+.footer__legal a { color: #8a8a8a; padding: 10px 0; }
+.footer__legal a:hover { color: var(--color-accent); }
+.footer .header__lang { margin: 0; padding: 10px 0; font-size: 0.85rem; opacity: 1; color: #8a8a8a; }
+
+/* --- Pages légales --- */
+.legal__body h2 { font-size: clamp(1.25rem, 2.2vw, 1.6rem); margin: 44px 0 14px; }
+.legal__body table { width: 100%; border-collapse: collapse; margin: 8px 0 24px; font-size: 0.95rem; }
+.legal__body th, .legal__body td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line-on-light); }
+.legal__body th { font-weight: 600; color: var(--text-on-light); background: var(--bg-gray); }
+@media (max-width: 640px) {
+  .legal__body table, .legal__body tbody, .legal__body tr, .legal__body td { display: block; width: 100%; }
+  .legal__body thead { display: none; }
+  .legal__body td { border-bottom: 0; padding: 4px 0; }
+  .legal__body tr { padding: 12px 0; border-bottom: 1px solid var(--line-on-light); }
+  .legal__body td:first-child { font-weight: 600; color: var(--text-on-light); }
+}
+.header__nav .header__nav-actions .btn--primary { color: #111111; text-align: center; justify-content: center; }
+
+/* --- Pages légales : bandeau compact (pas d'image) --- */
+.hero.hero--legal { min-height: 0; padding-top: calc(var(--header-height) + 72px); padding-bottom: 56px; }
+.hero--legal .hero__content p { max-width: 620px; }
+@media (max-width: 768px) {
+  .hero.hero--legal { min-height: 0; padding-top: calc(var(--header-height) + 40px); padding-bottom: 40px; }
+}
+
+/* --- Formulaire de devis : l'accroche tient avec la 1re question --- */
+.wizard--fullscreen .wizard__entete .wizard__title { margin-bottom: 12px; }
+.wizard--fullscreen .wizard__entete p { margin-bottom: 0; }
+.wizard--fullscreen .wizard__entete .wizard-badges { margin-top: 18px; margin-bottom: 0; }
+.wizard--fullscreen .wizard__step:has(.wizard__entete) { justify-content: flex-start; }
+
+/* --- Zones à toucher d'au moins 44 px, textes d'au moins 12 px (contrôlé par outils/ui-test.mjs) --- */
+.header__lang { font-size: 0.75rem; padding: 13px 10px; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.footer__col a { display: flex; align-items: center; min-height: 44px; padding: 0; }
+.home-service__toggle { width: 44px; height: 44px; }
+.portfolio-filter, .job-filter { min-height: 44px; }
+/* bouton rond des matériaux : rond de 32 px dessiné, zone de 44 px pour le doigt */
+.mat-toggle { width: 44px; height: 44px; margin: -6px; background: radial-gradient(circle closest-side, var(--color-accent) 72%, transparent 74%); }
+.mat-toggle:hover { background: radial-gradient(circle closest-side, var(--color-accent-hover) 72%, transparent 74%); }
+.wizard__step-count, .audience-card__label { font-size: 0.75rem; }
+/* titre du formulaire de devis : orange foncé lisible sur fond clair, même en petit sur mobile */
+.wizard--fullscreen .wizard__title .accent,
+.wizard--fullscreen .wizard__title .accent .word { color: var(--color-accent); }
+.wizard--inline .wizard__step-count { font-size: 0.75rem; }
+.footer__legal a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; }
+
+/* --- Menu mobile : vrai bouton « Demander un devis » (la règle a { padding: 0 } l'écrasait) --- */
+.header__nav .header__nav-actions .btn {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 50px; padding: 15px 24px;
+  font-size: 0.85rem; letter-spacing: 0.1em;
+}
+
+/* --- Formulaire de devis : place sous l'en-tête ; sur mobile, garanties sur une ligne --- */
+.wizard--fullscreen .wizard__step:has(.wizard__entete) { padding-top: 124px; }
+@media (max-width: 600px) {
+  .wizard--fullscreen .wizard__step:has(.wizard__entete) { padding-top: 104px; }
+  .wizard__entete .wizard-badges { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 18px; margin: 14px auto 0; max-width: none; }
+  .wizard__entete .wizard-badge { gap: 6px; font-size: 0.8rem; width: auto; }
+  .wizard__entete .wizard-badge__icon { width: 22px; height: 22px; }
+  .wizard__entete p { font-size: 0.95rem; }
+}
+
+/* --- Page contact (mobile) : appeler en grand, WhatsApp et e-mail côte à côte --- */
+@media (max-width: 768px) {
+  .hero .btn-group.hero__contacts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+  .hero .btn-group.hero__contacts .btn { width: 100%; padding-left: 12px; padding-right: 12px; }
+  .hero .btn-group.hero__contacts .btn--primary { grid-column: 1 / -1; }
+}
+
+/* --- Pied de page (mobile) : Entreprise et Services côte à côte --- */
+@media (max-width: 600px) {
+  .footer__grid { grid-template-columns: 1fr 1fr; column-gap: 20px; }
+  .footer__grid .footer__brand,
+  .footer__grid .footer__col:last-child { grid-column: 1 / -1; }
+}
+
+/* --- Mobile : la dernière ligne du pied de page passe au-dessus du bouton de contact flottant --- */
+@media (max-width: 768px) {
+  .footer { padding-bottom: 104px; }
+}

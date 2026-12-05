@@ -22,6 +22,22 @@ Version anglaise (/en/, ajoutée le 5.12.2026, produite par outils/anglais.py) :
 - page anglaise qui renvoie vers une page française (hors offres d'emploi et bouton FR) ;
 - texte français resté dans une page anglaise (texte visible, alt, title, aria-label, placeholder).
 
+Lot UI/UX (5.12.2026) :
+- lien « Aller au contenu » absent, <main id="contenu"> absent ou multiple ;
+- menu mobile sans bouton devis ni téléphone (header__nav-actions) ;
+- pied de page différent d'une page à l'autre (un seul pied par langue, sauf le
+  formulaire de devis plein écran) ou sans liens Mentions légales / Confidentialité ;
+- pages légales absentes (FR et EN) ;
+- choix de formulaire écrits en <div> (inutilisables au clavier : <button type="button">) ;
+- champ e-mail sans contrôle (window.metadirEmailValide de js/site.js) ;
+- formulaire sans ligne de confidentialité sous le bouton d'envoi ;
+- points du carrousel masqués aux lecteurs d'écran (aria-hidden) ;
+- menu, bouton flottant, fenêtre « Quitter la page ? » et bouton d'en-tête revenus
+  à leur ancien comportement (voir controler_ui).
+Le rendu (débordement, cibles tactiles, contrastes, boutons du bandeau visibles en
+moins d'une seconde, formulaire de bout en bout) se teste dans un navigateur :
+node outils/ui-test.mjs <adresse du site> (voir l'en-tête du fichier).
+
 Pour une nouvelle image : python outils/images.py (WebP de 250 Ko au plus).
 """
 from __future__ import annotations
@@ -32,7 +48,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from urllib.parse import unquote, urlparse
+from urllib.parse import unquote, urljoin, urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from serp import problemes_description, problemes_titre  # noqa: E402
@@ -176,6 +192,73 @@ def controler_image(page: str, fichier: Path | None, lien: str) -> None:
         erreur(page, f"image de {fichier.stat().st_size // 1024} Ko (300 au plus) : {lien} -> python outils/images.py")
 
 
+LEGALES = {"fr": ("mentions-legales.html", "confidentialite.html"), "en": ("en/legal-notice.html", "en/privacy.html")}
+SANS_PIED = ("devis.html", "en/quote.html")  # formulaire de devis plein écran
+
+
+def pied_normalise(nom: str, s: str) -> str | None:
+    """Pied de page avec ses liens en adresses complètes, sans le bouton de langue (propre à chaque page)."""
+    m = re.search(r'(?s)<footer class="footer">.*?</footer>', s)
+    if not m:
+        return None
+    pied = re.sub(r"\s+", " ", re.sub(r"(?s)<!-- langue -->.*?<!-- /langue -->", "", m.group(0)))
+    base = adresse(RACINE / nom)
+    return re.sub(r'href="([^"]*)"', lambda h: 'href="' + urljoin(base, h.group(1)) + '"', pied)
+
+
+def controler_ui(pages_html: dict[str, str]) -> None:
+    """Lot UI/UX du 5.12.2026 : ces défauts corrigés ne doivent pas revenir."""
+    for langue in LEGALES.values():
+        for nom in langue:
+            if nom not in pages_html:
+                erreur(nom, "page légale absente")
+    reference: dict[str, tuple[str, str]] = {}
+    for nom, s in pages_html.items():
+        langue = "en" if nom.startswith("en/") else "fr"
+        if not re.search(r'<body>\s*<a class="lien-evitement" href="#contenu">', s):
+            erreur(nom, "lien « Aller au contenu » absent en tête de page")
+        if s.count('<main id="contenu">') != 1 or s.count("</main>") != 1:
+            erreur(nom, '<main id="contenu"> absent ou multiple')
+        nav = re.search(r'(?s)<nav class="header__nav".*?</nav>', s)
+        if not nav or "header__nav-actions" not in nav.group(0) or 'href="tel:' not in nav.group(0):
+            erreur(nom, "menu sans bouton devis ni téléphone (header__nav-actions)")
+        pied = pied_normalise(nom, s)
+        if nom not in SANS_PIED:
+            if pied is None:
+                erreur(nom, "pied de page absent")
+            else:
+                for legale in LEGALES[langue]:
+                    if 'href="' + SITE + legale + '"' not in pied:
+                        erreur(nom, f"lien vers {legale} absent du pied de page")
+                if langue not in reference:
+                    reference[langue] = (nom, pied)
+                elif pied != reference[langue][1]:
+                    erreur(nom, f"pied de page différent de celui de {reference[langue][0]} (un seul pied pour tout le site)")
+        if re.search(r'<div class="wizard__option[ "]', s):
+            erreur(nom, 'choix de formulaire en <div> : écrire <button type="button" class="wizard__option">')
+        if 'type="email"' in s and "metadirEmailValide(" not in s:
+            erreur(nom, "champ e-mail sans contrôle (window.metadirEmailValide)")
+        if re.search(r"\b(cw|wizard|job)-submit\b", s):
+            mention = re.search(r'(?s)<p class="wizard__mentions">.*?</p>', s)
+            cible = "confidentialite.html" if langue == "fr" else "privacy.html"
+            if not mention or cible not in mention.group(0):
+                erreur(nom, f"ligne de confidentialité absente sous le bouton d'envoi (lien vers {cible})")
+        if re.search(r'class="realisations-dots"[^>]*aria-hidden', s):
+            erreur(nom, "points du carrousel masqués aux lecteurs d'écran (aria-hidden)")
+    script = (RACINE / "js/site.js").read_text(encoding="utf-8")
+    for motif, message in (
+        ("window.metadirEmailValide", "contrôle d'e-mail commun absent"),
+        ("aria-expanded", "état du menu non annoncé (aria-expanded)"),
+        ("(contact|devis|quote)", "bouton flottant pas masqué sur /en/quote.html"),
+        ("brancherModale", "fenêtre « Quitter la page ? » sans focus ni touche Échap"),
+    ):
+        if motif not in script:
+            erreur("js/site.js", message)
+    style = (RACINE / "css/style.css").read_text(encoding="utf-8")
+    if ".header__cta { gap: 0" not in style:
+        erreur("css/style.css", "espace entre « un » et « devis » dans le bouton d'en-tête (.header__cta { gap: 0 })")
+
+
 def main() -> int:
     titres: dict[str, str] = {}
     descriptions: dict[str, str] = {}
@@ -272,6 +355,9 @@ def main() -> int:
 
     # --- version anglaise
     controler_bilingue(pages_html)
+
+    # --- lot UI/UX : accès clavier, pied de page unique, formulaires
+    controler_ui(pages_html)
 
     # --- feuille de style et script
     for fichier in (RACINE / "css/style.css", RACINE / "js/site.js"):

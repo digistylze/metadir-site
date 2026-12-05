@@ -47,6 +47,7 @@
   </script>
 </head>
 <body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
   <!-- Header -->
   <header class="header">
@@ -65,6 +66,7 @@
         <a href="a-propos.html">À propos</a>
         <a href="jobs.html">Jobs</a>
         <a href="contact.html" class="active">Contact</a>
+        <div class="header__nav-actions"><a href="devis.html" class="btn btn--primary">Demander un devis</a><a href="tel:+41782078585" class="header__nav-tel">078 207 85 85</a></div>
       </nav>
       <!-- langue --><a href="/en/contact.html" class="header__lang" hreflang="en" lang="en" aria-label="English version">EN</a><!-- /langue -->
       <a href="devis.html" class="header__cta"><span class="full">Demander un&nbsp;</span>devis</a>
@@ -76,8 +78,10 @@
     </div>
   </header>
 
+  <main id="contenu">
+
   <!-- Hero -->
-  <section class="hero hero--small hero--image">
+  <section class="hero hero--small hero--image hero--court">
     <div class="hero__bg" style="background-image:url('assets/img/banniere-contact.webp');"></div>
     <div class="hero__overlay"></div>
     <div class="container hero__content">
@@ -88,6 +92,11 @@
       </div>
       <h1>Parlons de votre <span class="accent">projet</span>.</h1>
       <p>Décrivez-nous votre besoin, nous vous répondrons rapidement avec une solution adaptée.</p>
+      <div class="btn-group hero__contacts">
+        <a href="tel:+41782078585" class="btn btn--primary">Appeler le 078 207 85 85</a>
+        <a href="https://wa.me/41782078585" class="btn btn--outline-light" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:info@metadir.ch" class="btn btn--outline-light">E-mail</a>
+      </div>
     </div>
     <div class="hero__decor"></div>
     <div class="hero__scroll" aria-hidden="true">Scroll<span class="hero__scroll-line"></span></div>
@@ -105,46 +114,34 @@
 
           <div class="wizard--inline" id="contactWizard">
 
-            <!-- Step 1 - Intro -->
-            <div class="wizard__step active" data-step="1">
-              <span class="wizard__step-count">&Eacute;tape 1 / 9</span>
-              <div class="wizard__step-bar" data-total="9"></div>
-              <h3>Estimez votre <span class="accent">projet</span> en quelques clics</h3>
-              <p>R&eacute;pondez &agrave; quelques questions rapides pour recevoir une r&eacute;ponse adapt&eacute;e.</p>
-              <div class="wizard__actions">
-                <span></span>
-                <button type="button" class="btn btn--primary btn-arrow cw-next">Commencer</button>
-              </div>
-            </div>
-
             <!-- Step 2 -->
-            <div class="wizard__step" data-step="2" id="contactProfilStep">
-              <span class="wizard__step-count">&Eacute;tape 2 / 9</span>
-              <div class="wizard__step-bar" data-total="9"></div>
+            <div class="wizard__step active" data-step="2" id="contactProfilStep">
+              <span class="wizard__step-count">&Eacute;tape 1 / 8</span>
+              <div class="wizard__step-bar" data-total="8"></div>
               <h3>Vous &ecirc;tes <span class="accent">?</span></h3>
               <p style="font-size: 0.9rem; color: rgba(0,0,0,0.55); margin-top: -6px;">Cela nous aide &agrave; adapter notre r&eacute;ponse &agrave; votre contexte.</p>
               <div class="wizard__options">
-                <div class="wizard__option" data-value="particulier">Particulier</div>
-                <div class="wizard__option" data-value="architecte">Architecte / bureau d'&eacute;tudes</div>
-                <div class="wizard__option" data-value="entreprise">Entreprise g&eacute;n&eacute;rale</div>
-                <div class="wizard__option" data-value="promoteur">Promoteur / r&eacute;gie</div>
+                <button type="button" class="wizard__option" data-value="particulier" aria-pressed="false">Particulier</button>
+                <button type="button" class="wizard__option" data-value="architecte" aria-pressed="false">Architecte / bureau d'&eacute;tudes</button>
+                <button type="button" class="wizard__option" data-value="entreprise" aria-pressed="false">Entreprise g&eacute;n&eacute;rale</button>
+                <button type="button" class="wizard__option" data-value="promoteur" aria-pressed="false">Promoteur / r&eacute;gie</button>
               </div>
               <div class="wizard__actions">
-                <button type="button" class="btn btn--outline cw-prev">Pr&eacute;c&eacute;dent</button>
+                <span></span>
                 <button type="button" class="btn btn--primary btn-arrow cw-next">Continuer</button>
               </div>
             </div>
 
             <!-- Step 3 -->
             <div class="wizard__step" data-step="3">
-              <span class="wizard__step-count">&Eacute;tape 3 / 9</span>
-              <div class="wizard__step-bar" data-total="9"></div>
+              <span class="wizard__step-count">&Eacute;tape 2 / 8</span>
+              <div class="wizard__step-bar" data-total="8"></div>
               <h3>Quel est votre projet ?</h3>
               <div class="wizard__options">
-                <div class="wizard__option" data-value="garde-corps">Garde-corps</div>
-                <div class="wizard__option" data-value="facade">Fa&ccedil;ade m&eacute;tallique</div>
-                <div class="wizard__option" data-value="structure">Structure m&eacute;tallique</div>
-                <div class="wizard__option" data-value="plusieurs">Plusieurs besoins</div>
+                <button type="button" class="wizard__option" data-value="garde-corps" aria-pressed="false">Garde-corps</button>
+                <button type="button" class="wizard__option" data-value="facade" aria-pressed="false">Fa&ccedil;ade m&eacute;tallique</button>
+                <button type="button" class="wizard__option" data-value="structure" aria-pressed="false">Structure m&eacute;tallique</button>
+                <button type="button" class="wizard__option" data-value="plusieurs" aria-pressed="false">Plusieurs besoins</button>
               </div>
               <div class="wizard__actions">
                 <button type="button" class="btn btn--outline cw-prev">Pr&eacute;c&eacute;dent</button>
@@ -154,14 +151,14 @@
 
             <!-- Step 4 -->
             <div class="wizard__step" data-step="4">
-              <span class="wizard__step-count">&Eacute;tape 4 / 9</span>
-              <div class="wizard__step-bar" data-total="9"></div>
+              <span class="wizard__step-count">&Eacute;tape 3 / 8</span>
+              <div class="wizard__step-bar" data-total="8"></div>
               <h3>Dans quel cadre ?</h3>
               <div class="wizard__options">
-                <div class="wizard__option" data-value="neuve">Construction neuve</div>
-                <div class="wizard__option" data-value="renovation">R&eacute;novation</div>
-                <div class="wizard__option" data-value="extension">Extension</div>
-                <div class="wizard__option" data-value="conformite">Mise en conformit&eacute;</div>
+                <button type="button" class="wizard__option" data-value="neuve" aria-pressed="false">Construction neuve</button>
+                <button type="button" class="wizard__option" data-value="renovation" aria-pressed="false">R&eacute;novation</button>
+                <button type="button" class="wizard__option" data-value="extension" aria-pressed="false">Extension</button>
+                <button type="button" class="wizard__option" data-value="conformite" aria-pressed="false">Mise en conformit&eacute;</button>
               </div>
               <div class="wizard__actions">
                 <button type="button" class="btn btn--outline cw-prev">Pr&eacute;c&eacute;dent</button>
@@ -171,14 +168,14 @@
 
             <!-- Step 5 -->
             <div class="wizard__step" data-step="5">
-              <span class="wizard__step-count">&Eacute;tape 5 / 9</span>
-              <div class="wizard__step-bar" data-total="9"></div>
+              <span class="wizard__step-count">&Eacute;tape 4 / 8</span>
+              <div class="wizard__step-bar" data-total="8"></div>
               <h3>Quelle est la taille de votre projet ?</h3>
               <div class="wizard__options">
-                <div class="wizard__option" data-value="petit">Petit (balcon, escalier)</div>
-                <div class="wizard__option" data-value="moyen">Moyen (immeuble, fa&ccedil;ade partielle)</div>
-                <div class="wizard__option" data-value="grand">Grand (b&acirc;timent complet)</div>
-                <div class="wizard__option" data-value="inconnu">Je ne sais pas / Autre</div>
+                <button type="button" class="wizard__option" data-value="petit" aria-pressed="false">Petit (balcon, escalier)</button>
+                <button type="button" class="wizard__option" data-value="moyen" aria-pressed="false">Moyen (immeuble, fa&ccedil;ade partielle)</button>
+                <button type="button" class="wizard__option" data-value="grand" aria-pressed="false">Grand (b&acirc;timent complet)</button>
+                <button type="button" class="wizard__option" data-value="inconnu" aria-pressed="false">Je ne sais pas / Autre</button>
               </div>
               <div class="wizard__actions">
                 <button type="button" class="btn btn--outline cw-prev">Pr&eacute;c&eacute;dent</button>
@@ -188,15 +185,15 @@
 
             <!-- Step 6 -->
             <div class="wizard__step" data-step="6">
-              <span class="wizard__step-count">&Eacute;tape 6 / 9</span>
-              <div class="wizard__step-bar" data-total="9"></div>
-              <h3>Votre budget estimatif ?</h3>
+              <span class="wizard__step-count">&Eacute;tape 5 / 8</span>
+              <div class="wizard__step-bar" data-total="8"></div>
+              <h3>Votre budget estimatif ? <span class="wizard__facultatif">(facultatif)</span></h3>
               <div class="wizard__options">
-                <div class="wizard__option" data-value="<5000">&lt; 5 000 CHF</div>
-                <div class="wizard__option" data-value="5000-15000">5 000 &ndash; 15 000 CHF</div>
-                <div class="wizard__option" data-value="15000-50000">15 000 &ndash; 50 000 CHF</div>
-                <div class="wizard__option" data-value=">50000">&gt; 50 000 CHF</div>
-                <div class="wizard__option" data-value="a-definir">&Agrave; d&eacute;finir</div>
+                <button type="button" class="wizard__option" data-value="<5000" aria-pressed="false">&lt; 5 000 CHF</button>
+                <button type="button" class="wizard__option" data-value="5000-15000" aria-pressed="false">5 000 &ndash; 15 000 CHF</button>
+                <button type="button" class="wizard__option" data-value="15000-50000" aria-pressed="false">15 000 &ndash; 50 000 CHF</button>
+                <button type="button" class="wizard__option" data-value=">50000" aria-pressed="false">&gt; 50 000 CHF</button>
+                <button type="button" class="wizard__option" data-value="a-definir" aria-pressed="false">&Agrave; d&eacute;finir</button>
               </div>
               <div class="wizard__actions">
                 <button type="button" class="btn btn--outline cw-prev">Pr&eacute;c&eacute;dent</button>
@@ -206,15 +203,15 @@
 
             <!-- Step 7 -->
             <div class="wizard__step" data-step="7">
-              <span class="wizard__step-count">&Eacute;tape 7 / 9</span>
-              <div class="wizard__step-bar" data-total="9"></div>
+              <span class="wizard__step-count">&Eacute;tape 6 / 8</span>
+              <div class="wizard__step-bar" data-total="8"></div>
               <h3>Quand souhaitez-vous d&eacute;marrer ?</h3>
               <div class="wizard__options">
-                <div class="wizard__option" data-value="urgent">Urgent</div>
-                <div class="wizard__option" data-value="<1mois">&lt; 1 mois</div>
-                <div class="wizard__option" data-value="1-3mois">1 &agrave; 3 mois</div>
-                <div class="wizard__option" data-value=">3mois">&gt; 3 mois</div>
-                <div class="wizard__option" data-value="flexible">Flexible</div>
+                <button type="button" class="wizard__option" data-value="urgent" aria-pressed="false">Urgent</button>
+                <button type="button" class="wizard__option" data-value="<1mois" aria-pressed="false">&lt; 1 mois</button>
+                <button type="button" class="wizard__option" data-value="1-3mois" aria-pressed="false">1 &agrave; 3 mois</button>
+                <button type="button" class="wizard__option" data-value=">3mois" aria-pressed="false">&gt; 3 mois</button>
+                <button type="button" class="wizard__option" data-value="flexible" aria-pressed="false">Flexible</button>
               </div>
               <div class="wizard__actions">
                 <button type="button" class="btn btn--outline cw-prev">Pr&eacute;c&eacute;dent</button>
@@ -224,12 +221,12 @@
 
             <!-- Step 8 -->
             <div class="wizard__step" data-step="8">
-              <span class="wizard__step-count">&Eacute;tape 8 / 9</span>
-              <div class="wizard__step-bar" data-total="9"></div>
+              <span class="wizard__step-count">&Eacute;tape 7 / 8</span>
+              <div class="wizard__step-bar" data-total="8"></div>
               <h3>Avez-vous des plans ou photos ?</h3>
               <div class="wizard__options" style="grid-template-columns: 1fr 1fr;">
-                <div class="wizard__option" data-value="oui">Oui</div>
-                <div class="wizard__option" data-value="non">Non</div>
+                <button type="button" class="wizard__option" data-value="oui" aria-pressed="false" data-sans-suite>Oui</button>
+                <button type="button" class="wizard__option" data-value="non" aria-pressed="false">Non</button>
               </div>
               <div class="form-group" id="cwUploadField" style="display: none; margin-top: 24px;">
                 <label for="cwFichiers">T&eacute;l&eacute;chargez vos fichiers</label>
@@ -243,8 +240,8 @@
 
             <!-- Step 9 -->
             <div class="wizard__step" data-step="9">
-              <span class="wizard__step-count">&Eacute;tape 9 / 9</span>
-              <div class="wizard__step-bar" data-total="9"></div>
+              <span class="wizard__step-count">&Eacute;tape 8 / 8</span>
+              <div class="wizard__step-bar" data-total="8"></div>
               <h3>Vos coordonn&eacute;es</h3>
               <div class="form-row">
                 <div class="form-group">
@@ -268,6 +265,7 @@
                 <button type="button" class="btn btn--outline cw-prev">Pr&eacute;c&eacute;dent</button>
                 <button type="button" class="btn btn--primary cw-submit">Recevoir mon devis</button>
               </div>
+              <p class="wizard__mentions">En envoyant ce formulaire, vous acceptez que METADIR SA utilise vos données pour répondre à votre demande. <a href="confidentialite.html">Politique de confidentialité</a></p>
               <p id="cwSubmitError" style="display: none; color: #d97706; margin-top: 14px; font-size: 0.9rem;">Une erreur est survenue lors de l'envoi. Merci de r&eacute;essayer ou de nous &eacute;crire directement &agrave; <a href="mailto:info@metadir.ch" style="color: #d97706; text-decoration: underline;">info@metadir.ch</a>.</p>
             </div>
 
@@ -338,25 +336,30 @@
   </section>
 
   <!-- Footer -->
+  </main>
+
   <footer class="footer">
     <div class="container">
       <div class="footer__grid">
         <div class="footer__brand">
-          <h3>METADIR <span>SA</span></h3>
-          <p>Spécialiste en garde-corps, façades et structures métalliques. Qualité, précision et engagement sur chaque projet.</p>
+          <h3>META<span>DIR</span> SA</h3>
+          <p>Entreprise suisse spécialisée dans la conception, la fabrication et la pose de garde-corps, façades et structures métalliques sur mesure.</p>
+          <a href="devis.html" class="btn btn--primary btn--sm">Demander un devis</a>
         </div>
         <div class="footer__col">
           <h4>Entreprise</h4>
           <a href="/">Accueil</a>
           <a href="a-propos.html">À propos</a>
-          <a href="services.html">Services</a>
           <a href="jobs.html">Jobs</a>
+          <a href="contact.html">Contact</a>
         </div>
         <div class="footer__col">
           <h4>Services</h4>
+          <a href="services.html">Tous nos services</a>
           <a href="services/garde-corps.html">Garde-corps</a>
           <a href="services/facades.html">Façades</a>
-          <a href="services/structures.html">Structures</a>
+          <a href="services/structures.html">Structures métalliques</a>
+          <a href="fermer-terrasse-balcon-geneve.html">Fermer une terrasse</a>
         </div>
         <div class="footer__col">
           <h4>Contact</h4>
@@ -367,10 +370,11 @@
       </div>
       <div class="footer__bottom">
         <span>&copy; 2026 METADIR SA. Tous droits réservés.</span>
-        <!-- Réseaux sociaux masqués tant que les URLs des profils ne sont pas renseignées --><div class="footer__social" style="display: none;">
-          <a href="#" aria-label="LinkedIn">in</a>
-          <a href="#" aria-label="Instagram">ig</a>
-        </div>
+        <nav class="footer__legal" aria-label="Informations légales">
+          <a href="mentions-legales.html">Mentions légales</a>
+          <a href="confidentialite.html">Confidentialité</a>
+          <!-- langue --><a href="/en/contact.html" class="header__lang" hreflang="en" lang="en" aria-label="English version">EN</a><!-- /langue -->
+        </nav>
       </div>
     </div>
   </footer>
@@ -380,7 +384,7 @@
   <!-- Contact Wizard JS -->
   <script>
     (function() {
-      var currentStep = 1;
+      var currentStep = 2;
       var totalSteps = 10;
       var wizard = document.getElementById('contactWizard');
       if (!wizard) return;
@@ -394,7 +398,7 @@
           var total = parseInt(bar.dataset.total) || 9;
           var html = '';
           for (var i = 1; i <= total; i++) {
-            html += '<span class="wbar' + (i <= n ? ' done' : '') + '"></span>';
+            html += '<span class="wbar' + (i < n ? ' done' : '') + '"></span>';
           }
           bar.innerHTML = html;
         });
@@ -410,6 +414,7 @@
       function validateStep(n) {
         var step = wizard.querySelector('.wizard__step[data-step="' + n + '"]');
         if (n === 1) return true;
+        if (n === 6) return true; // budget facultatif
         if (n >= 2 && n <= 8) {
           var selected = step.querySelector('.wizard__option.selected');
           if (!selected) { shake(step); return false; }
@@ -424,6 +429,7 @@
             if (f && f.value.trim() === '') { f.style.borderColor = '#fe9727'; ok = false; }
             else if (f) { f.style.borderColor = ''; }
           });
+          if (ok && window.metadirEmailValide && !window.metadirEmailValide(email)) { shake(step); email.focus(); return false; }
           if (!ok) { shake(step); if (nom && nom.value.trim() === '') nom.focus(); }
           return ok;
         }
@@ -453,7 +459,7 @@
       // Prev
       wizard.addEventListener('click', function(e) {
         if (e.target.closest('.cw-prev')) {
-          if (currentStep > 1) showStep(currentStep - 1);
+          if (currentStep > 2) showStep(currentStep - 1);
         }
       });
 
@@ -498,7 +504,7 @@
         });
       });
 
-      showStep(1);
+      showStep(2);
 
       // ----- Pre-fill profile from URL (?profil=pro|particulier|...) -----
       try {
@@ -522,7 +528,10 @@
       } catch (e) {}
 
       // ----- Exit confirmation -----
-      function isDirty() { return currentStep > 1 && currentStep < 10; }
+      var touched = false;
+      wizard.addEventListener('input', function() { touched = true; });
+      wizard.addEventListener('click', function(e) { if (e.target.closest('.wizard__option')) touched = true; });
+      function isDirty() { return touched && currentStep < 10; }
 
       window.addEventListener('beforeunload', function(e) {
         if (!isDirty()) return;

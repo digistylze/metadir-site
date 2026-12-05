@@ -45,6 +45,7 @@
   </script>
 </head>
 <body>
+  <a class="lien-evitement" href="#contenu">Skip to content</a>
 
   <!-- Header (transparent over showcase, becomes solid on scroll) -->
   <header class="header" id="pageHeader">
@@ -59,6 +60,7 @@
           </div>
         </div>
         <a href="/en/about.html">About</a> <a href="/jobs.html">Jobs</a> <a href="/en/contact.html">Contact</a>
+        <div class="header__nav-actions"><a href="/en/quote.html" class="btn btn--primary">Request a quote</a><a href="tel:+41782078585" class="header__nav-tel">+41 78 207 85 85</a></div>
       </nav>
       <!-- langue --><a href="/services.html" class="header__lang" hreflang="fr" lang="fr" aria-label="Version française">FR</a><!-- /langue -->
       <a href="/en/quote.html" class="header__cta"><span class="full">Request a&nbsp;</span>quote</a>
@@ -69,6 +71,8 @@
       </button>
     </div>
   </header>
+
+  <main id="contenu">
 
   <!-- Services Showcase -->
   <h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Our metalwork services in Geneva: railings, facades and steel structures</h1>
@@ -143,20 +147,23 @@
   </section>
 
   <!-- ======================== FOOTER ======================== -->
+  </main>
+
   <footer class="footer">
     <div class="container">
       <div class="footer__grid">
         <div class="footer__brand">
           <h3>META<span>DIR</span> SA</h3>
           <p>Swiss company specialising in the design, fabrication and installation of bespoke railings, facades and steel structures.</p>
+          <a href="/en/quote.html" class="btn btn--primary btn--sm">Request a quote</a>
         </div>
         <div class="footer__col">
           <h4>Company</h4>
-          <a href="/en/">Home</a> <a href="/en/about.html">About</a> <a href="/en/services.html">Services</a> <a href="/jobs.html">Jobs</a>
+          <a href="/en/">Home</a> <a href="/en/about.html">About</a> <a href="/jobs.html">Jobs</a> <a href="/en/contact.html">Contact</a>
         </div>
         <div class="footer__col">
           <h4>Services</h4>
-          <a href="/en/services/railings.html">Railings</a> <a href="/en/services/facades.html">Facades</a> <a href="/en/services/steel-structures.html">Steel structures</a>
+          <a href="/en/services.html">All our services</a> <a href="/en/services/railings.html">Railings</a> <a href="/en/services/facades.html">Facades</a> <a href="/en/services/steel-structures.html">Steel structures</a> <a href="/en/enclose-terrace-balcony-geneva.html">Enclosing a terrace</a>
         </div>
         <div class="footer__col">
           <h4>Contact</h4>
@@ -165,9 +172,10 @@
       </div>
       <div class="footer__bottom">
         <span>© 2026 METADIR SA. All rights reserved.</span>
-        <!-- Réseaux sociaux masqués tant que les URLs des profils ne sont pas renseignées --><div class="footer__social" style="display: none;">
-          <a href="#" aria-label="LinkedIn">in</a> <a href="#" aria-label="Instagram">ig</a>
-        </div>
+        <nav class="footer__legal" aria-label="Legal information">
+          <a href="/en/legal-notice.html">Legal notice</a> <a href="/en/privacy.html">Privacy</a>
+          <!-- langue --><a href="/services.html" class="header__lang" hreflang="fr" lang="fr" aria-label="Version française">FR</a><!-- /langue -->
+        </nav>
       </div>
     </div>
   </footer>

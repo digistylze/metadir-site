@@ -42,6 +42,7 @@
   </script>
 </head>
 <body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
   <!-- ========== HEADER ========== -->
   <header class="header">
@@ -60,6 +61,7 @@
         <a href="a-propos.html">À propos</a>
         <a href="jobs.html" class="active">Jobs</a>
         <a href="contact.html">Contact</a>
+        <div class="header__nav-actions"><a href="devis.html" class="btn btn--primary">Demander un devis</a><a href="tel:+41782078585" class="header__nav-tel">078 207 85 85</a></div>
       </nav>
       <a href="devis.html" class="header__cta"><span class="full">Demander un&nbsp;</span>devis</a>
       <button class="header__burger" id="burger" aria-label="Menu">
@@ -69,6 +71,8 @@
       </button>
     </div>
   </header>
+
+  <main id="contenu">
 
   <!-- ========== HERO ========== -->
   <section class="hero hero--small hero--image">
@@ -258,43 +262,34 @@
 
   <!-- ========== APPLICATION WIZARD ========== -->
   <div class="wizard--fullscreen" id="jobWizard" style="min-height: auto;">
+    <span id="postuler"></span>
 
     <div class="wizard__progress" style="position: relative; bottom: auto; transform: none; margin: 100px auto 0; background: transparent; border: none;">
-      <div class="wizard__dot active" data-step="1"></div>
-      <div class="wizard__dot" data-step="2"></div>
+      <div class="wizard__dot active" data-step="2"></div>
       <div class="wizard__dot" data-step="3"></div>
       <div class="wizard__dot" data-step="4"></div>
       <div class="wizard__dot" data-step="5"></div>
-      <div class="wizard__dot" data-step="6"></div>
-    </div>
-
-    <!-- Step 1 - Intro -->
-    <div class="wizard__step active" data-step="1" id="postuler">
-      <div class="wizard__step-inner">
-        <span class="wizard__step-count">Étape 1 / 6</span>
-        <h3>Postulez en <span class="accent">30 secondes</span></h3>
-        <p>Pas besoin de long formulaire. L'essentiel suffit.</p>
-        <div class="wizard__actions">
-          <button type="button" class="btn btn--primary btn--lg btn-arrow job-next">Commencer</button>
-        </div>
-      </div>
     </div>
 
     <!-- Step 2 - Poste -->
-    <div class="wizard__step" data-step="2">
+    <div class="wizard__step active" data-step="2">
       <div class="wizard__step-inner">
-        <span class="wizard__step-count">Étape 2 / 6</span>
+        <div class="wizard__entete">
+          <h2 class="wizard__title">Postulez en <span class="accent">30 secondes</span></h2>
+          <p>Pas besoin de long formulaire. L'essentiel suffit.</p>
+        </div>
+        <span class="wizard__step-count">Étape 1 / 4</span>
         <h3>Poste souhaité</h3>
         <div class="wizard__options wizard__options--3col">
-          <div class="wizard__option job-multi" data-value="metallier">Métallier</div>
-          <div class="wizard__option job-multi" data-value="poseur">Poseur</div>
-          <div class="wizard__option job-multi" data-value="soudeur">Soudeur</div>
-          <div class="wizard__option job-multi" data-value="chef">Chef d'équipe</div>
-          <div class="wizard__option job-multi" data-value="apprenti">Apprenti</div>
-          <div class="wizard__option job-multi" data-value="autre">Autre</div>
+          <button type="button" class="wizard__option job-multi" data-value="metallier" aria-pressed="false">Métallier</button>
+          <button type="button" class="wizard__option job-multi" data-value="poseur" aria-pressed="false">Poseur</button>
+          <button type="button" class="wizard__option job-multi" data-value="soudeur" aria-pressed="false">Soudeur</button>
+          <button type="button" class="wizard__option job-multi" data-value="chef" aria-pressed="false">Chef d'équipe</button>
+          <button type="button" class="wizard__option job-multi" data-value="apprenti" aria-pressed="false">Apprenti</button>
+          <button type="button" class="wizard__option job-multi" data-value="autre" aria-pressed="false">Autre</button>
         </div>
         <div class="wizard__actions">
-          <button type="button" class="btn btn--outline job-prev">Précédent</button>
+          <span></span>
           <button type="button" class="btn btn--primary btn-arrow job-next">Continuer</button>
         </div>
       </div>
@@ -303,12 +298,12 @@
     <!-- Step 3 - Expérience -->
     <div class="wizard__step" data-step="3">
       <div class="wizard__step-inner">
-        <span class="wizard__step-count">Étape 3 / 6</span>
+        <span class="wizard__step-count">Étape 2 / 4</span>
         <h3>Niveau d'expérience</h3>
         <div class="wizard__options wizard__options--3col">
-          <div class="wizard__option" data-value="debutant">Débutant</div>
-          <div class="wizard__option" data-value="confirme">Confirmé</div>
-          <div class="wizard__option" data-value="experimente">Expérimenté</div>
+          <button type="button" class="wizard__option" data-value="debutant" aria-pressed="false">Débutant</button>
+          <button type="button" class="wizard__option" data-value="confirme" aria-pressed="false">Confirmé</button>
+          <button type="button" class="wizard__option" data-value="experimente" aria-pressed="false">Expérimenté</button>
         </div>
         <div class="wizard__actions">
           <button type="button" class="btn btn--outline job-prev">Précédent</button>
@@ -320,12 +315,12 @@
     <!-- Step 4 - Disponibilité -->
     <div class="wizard__step" data-step="4">
       <div class="wizard__step-inner">
-        <span class="wizard__step-count">Étape 4 / 6</span>
+        <span class="wizard__step-count">Étape 3 / 4</span>
         <h3>Disponibilité</h3>
         <div class="wizard__options wizard__options--3col">
-          <div class="wizard__option" data-value="immediate">Immédiate</div>
-          <div class="wizard__option" data-value="1mois">Sous 1 mois</div>
-          <div class="wizard__option" data-value="a-definir">À définir</div>
+          <button type="button" class="wizard__option" data-value="immediate" aria-pressed="false">Immédiate</button>
+          <button type="button" class="wizard__option" data-value="1mois" aria-pressed="false">Sous 1 mois</button>
+          <button type="button" class="wizard__option" data-value="a-definir" aria-pressed="false">À définir</button>
         </div>
         <div class="wizard__actions">
           <button type="button" class="btn btn--outline job-prev">Précédent</button>
@@ -337,7 +332,7 @@
     <!-- Step 5 - CV + Contact -->
     <div class="wizard__step" data-step="5">
       <div class="wizard__step-inner">
-        <span class="wizard__step-count">Étape 5 / 6</span>
+        <span class="wizard__step-count">Étape 4 / 4</span>
         <h3>Vos coordonnées</h3>
         <div style="text-align: left; max-width: 480px; margin: 0 auto;">
           <div class="form-group">
@@ -359,6 +354,7 @@
           <button type="button" class="btn btn--outline job-prev">Précédent</button>
           <button type="button" class="btn btn--primary btn--lg job-submit">Envoyer ma candidature</button>
         </div>
+        <p class="wizard__mentions">En envoyant votre candidature, vous acceptez que METADIR SA utilise vos données pour l'étudier. <a href="confidentialite.html">Politique de confidentialité</a></p>
         <p id="jobSubmitError" style="display: none; color: #fe9727; margin-top: 16px; font-size: 0.9rem;">Une erreur est survenue lors de l'envoi. Merci de réessayer ou de nous écrire directement à <a href="mailto:info@metadir.ch" style="color: #fe9727; text-decoration: underline;">info@metadir.ch</a>.</p>
       </div>
     </div>
@@ -376,25 +372,30 @@
   </div>
 
   <!-- ========== FOOTER ========== -->
+  </main>
+
   <footer class="footer">
     <div class="container">
       <div class="footer__grid">
         <div class="footer__brand">
           <h3>META<span>DIR</span> SA</h3>
-          <p>Entreprise suisse spécialisée en métallerie sur mesure. Garde-corps, façades, structures métalliques — plus de 20 ans d'expertise métier.</p>
+          <p>Entreprise suisse spécialisée dans la conception, la fabrication et la pose de garde-corps, façades et structures métalliques sur mesure.</p>
+          <a href="devis.html" class="btn btn--primary btn--sm">Demander un devis</a>
         </div>
         <div class="footer__col">
           <h4>Entreprise</h4>
           <a href="/">Accueil</a>
           <a href="a-propos.html">À propos</a>
-          <a href="services.html">Services</a>
           <a href="jobs.html">Jobs</a>
+          <a href="contact.html">Contact</a>
         </div>
         <div class="footer__col">
           <h4>Services</h4>
+          <a href="services.html">Tous nos services</a>
           <a href="services/garde-corps.html">Garde-corps</a>
           <a href="services/facades.html">Façades</a>
-          <a href="services/structures.html">Structures</a>
+          <a href="services/structures.html">Structures métalliques</a>
+          <a href="fermer-terrasse-balcon-geneve.html">Fermer une terrasse</a>
         </div>
         <div class="footer__col">
           <h4>Contact</h4>
@@ -405,10 +406,10 @@
       </div>
       <div class="footer__bottom">
         <span>&copy; 2026 METADIR SA. Tous droits réservés.</span>
-        <!-- Réseaux sociaux masqués tant que les URLs des profils ne sont pas renseignées --><div class="footer__social" style="display: none;">
-          <a href="#" aria-label="LinkedIn">in</a>
-          <a href="#" aria-label="Instagram">ig</a>
-        </div>
+        <nav class="footer__legal" aria-label="Informations légales">
+          <a href="mentions-legales.html">Mentions légales</a>
+          <a href="confidentialite.html">Confidentialité</a>
+        </nav>
       </div>
     </div>
   </footer>
@@ -418,7 +419,7 @@
   <!-- Job Wizard JS -->
   <script>
     (function() {
-      var currentStep = 1;
+      var currentStep = 2;
       var totalSteps = 6;
       var wizard = document.getElementById('jobWizard');
       if (!wizard) return;
@@ -458,7 +459,6 @@
 
       function validate(n) {
         var step = wizard.querySelector('.wizard__step[data-step="' + n + '"]');
-        if (n === 1) return true; // intro
         if (n >= 2 && n <= 4) {
           if (!step.querySelector('.wizard__option.selected')) { shake(step); return false; }
         }
@@ -470,6 +470,7 @@
             if (f && f.value.trim() === '') { f.style.borderColor = '#fe9727'; ok = false; }
             else if (f) { f.style.borderColor = ''; }
           });
+          if (ok && window.metadirEmailValide && !window.metadirEmailValide(email)) { shake(step); email.focus(); return false; }
           if (!ok) { shake(step); return false; }
         }
         return true;
@@ -485,7 +486,7 @@
       // Prev
       wizard.addEventListener('click', function(e) {
         if (e.target.closest('.job-prev')) {
-          if (currentStep > 1) showStep(currentStep - 1);
+          if (currentStep > 2) showStep(currentStep - 1);
         }
       });
 
@@ -533,7 +534,10 @@
       });
 
       // ----- Exit confirmation -----
-      function isDirty() { return currentStep > 1 && currentStep < 6; }
+      var touched = false;
+      wizard.addEventListener('input', function() { touched = true; });
+      wizard.addEventListener('click', function(e) { if (e.target.closest('.wizard__option')) touched = true; });
+      function isDirty() { return touched && currentStep < 6; }
 
       window.addEventListener('beforeunload', function(e) {
         if (!isDirty()) return;

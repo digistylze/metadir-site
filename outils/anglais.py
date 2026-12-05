@@ -39,6 +39,8 @@ PAGES = {
     "contact.html": "en/contact.html",
     "devis.html": "en/quote.html",
     "fermer-terrasse-balcon-geneve.html": "en/enclose-terrace-balcony-geneva.html",
+    "mentions-legales.html": "en/legal-notice.html",
+    "confidentialite.html": "en/privacy.html",
 }
 # liens externes qui ont une version anglaise
 LIENS_EXTERNES = {
