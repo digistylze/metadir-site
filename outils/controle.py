@@ -32,6 +32,7 @@ Lot UI/UX (5.12.2026) :
 - champ e-mail sans contrôle (window.metadirEmailValide de js/site.js) ;
 - formulaire sans ligne de confidentialité sous le bouton d'envoi ;
 - points du carrousel masqués aux lecteurs d'écran (aria-hidden) ;
+- légendes de réalisations répétées ou vagues (moins de 4 mots) ;
 - menu, bouton flottant, fenêtre « Quitter la page ? » et bouton d'en-tête revenus
   à leur ancien comportement (voir controler_ui).
 Le rendu (débordement, cibles tactiles, contrastes, boutons du bandeau visibles en
@@ -248,6 +249,16 @@ def controler_ui(pages_html: dict[str, str]) -> None:
                 erreur(nom, f"ligne de confidentialité absente sous le bouton d'envoi (lien vers {cible})")
         if re.search(r'class="realisations-dots"[^>]*aria-hidden', s):
             erreur(nom, "points du carrousel masqués aux lecteurs d'écran (aria-hidden)")
+        # Réalisations : chaque photo a sa propre légende (plus de « Garde-corps sur mesure » ×3)
+        for motif in (r'<img src="[^"]*assets/img/(?:portfolio|realisations)/[^"]+" alt="([^"]*)"',
+                      r'<span class="realisation__caption">([^<]*)</span>'):
+            textes = re.findall(motif, s)
+            doublons = sorted({t for t in textes if textes.count(t) > 1})
+            courts = sorted({t for t in textes if len(t.split()) < 4})
+            if doublons:
+                erreur(nom, f"légende de réalisation répétée : {doublons[0]!r} (une légende par photo)")
+            if courts:
+                erreur(nom, f"légende de réalisation trop vague : {courts[0]!r} (4 mots au moins)")
     script = (RACINE / "js/site.js").read_text(encoding="utf-8")
     for motif, message in (
         ("window.metadirEmailValide", "contrôle d'e-mail commun absent"),
