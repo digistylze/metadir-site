@@ -63,6 +63,24 @@ function metadirT(fr, en) { return METADIR_EN ? en : fr; }
     }
 
     process(el);
+
+    // Keep trailing punctuation on the same line as the word before it:
+    // "Geneva." or "projet ?" must never leave the mark alone on a new line.
+    Array.prototype.slice.call(el.querySelectorAll('.word')).forEach(function (w) {
+      if (!/^[.,;:!?\u2026\u00bb)]+$/.test(w.textContent)) return;
+      var prev = w.previousSibling, space = null;
+      if (prev && prev.nodeType === 3 && !prev.textContent.trim()) { space = prev; prev = prev.previousSibling; }
+      if (!prev || prev.nodeType !== 1 || prev.tagName === 'BR') return;
+      var keep = document.createElement('span');
+      keep.className = 'word-keep';
+      keep.style.whiteSpace = 'nowrap';
+      w.parentNode.insertBefore(keep, prev);
+      keep.appendChild(prev);
+      if (space) keep.appendChild(document.createTextNode('\u00a0'));
+      if (space) space.parentNode.removeChild(space);
+      keep.appendChild(w);
+    });
+
     el.classList.add('reveal-words');
     el.dataset.wordsSplit = '1';
 
