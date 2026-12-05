@@ -1273,3 +1273,32 @@ window.sendToFormspree = function (formData, callbacks) {
     if (callbacks.onError) callbacks.onError();
   });
 };
+
+/* ---------- Fonds d'image différés (data-bg) ----------
+   Les fonds des sections (hors bandeau du haut) sont écrits en data-bg par
+   outils/images.py : ils se chargent à l'approche de l'écran, toute la
+   section d'un coup (sliders et vitrines de matériaux compris). */
+(function lazyBackgrounds() {
+  var els = document.querySelectorAll('[data-bg]');
+  if (!els.length) return;
+  function load(el) {
+    if (!el.hasAttribute('data-bg')) return;
+    el.style.backgroundImage = "url('" + el.getAttribute('data-bg') + "')";
+    el.removeAttribute('data-bg');
+  }
+  function loadGroup(el) {
+    var groupe = el.closest('section') || el.parentNode;
+    Array.prototype.forEach.call(groupe.querySelectorAll('[data-bg]'), load);
+    load(el);
+  }
+  if (!('IntersectionObserver' in window)) {
+    Array.prototype.forEach.call(els, load);
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { loadGroup(e.target); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '600px 0px' });
+  Array.prototype.forEach.call(els, function (el) { io.observe(el); });
+})();

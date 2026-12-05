@@ -1,0 +1,240 @@
+"""Contrôle SEO et poids du site metadir.ch : échoue (code 1) au moindre défaut.
+
+Usage (depuis la racine du dépôt) : python outils/controle.py [dossier du site]
+Lancé aussi par l'action GitHub « Contrôle du site » à chaque envoi.
+
+Défauts surveillés (corrigés le 5.12.2026, ils ne doivent pas revenir) :
+- image de plus de 300 Ko chargée par une page (l'accueil pesait 43 Mo) ;
+- fond d'image écrit en style="background-image" hors bandeau du haut
+  (il se charge d'office : utiliser data-bg, voir outils/images.py) ;
+- <img> sans alt, ou hors en-tête et bandeau sans loading="lazy" ;
+- titre ou description coupés par Google (mesure en pixels, outils/serp.py),
+  doublons, H1 absent ou multiple ;
+- canonique ou og:url différente de l'adresse de la page ;
+- lien interne cassé ou vers index.html (l'accueil est « / ») ;
+- page indexable absente du sitemap, ou sitemap qui cite une page absente ;
+- données structurées illisibles ou manquantes (fil d'Ariane, entreprise, service) ;
+- texte de remplissage visible (« Prénom Nom », « Client satisfait », « Lorem »…).
+
+Pour une nouvelle image : python outils/images.py (WebP de 250 Ko au plus).
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from urllib.parse import unquote, urlparse
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from serp import problemes_description, problemes_titre  # noqa: E402
+
+RACINE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
+SITE = "https://www.metadir.ch/"
+POIDS_MAX = 300 * 1024
+REMPLISSAGE = re.compile(r"Prénom Nom|Client satisfait|Lorem ipsum|\bTODO\b|à compléter|XXX", re.I)
+
+erreurs: list[str] = []
+
+
+def erreur(page: str, message: str) -> None:
+    erreurs.append(f"{page} : {message}")
+
+
+def pages() -> list[Path]:
+    return sorted(RACINE.glob("*.html")) + sorted((RACINE / "services").glob("*.html"))
+
+
+def rel(p: Path) -> str:
+    return p.relative_to(RACINE).as_posix()
+
+
+def adresse(page: Path) -> str:
+    r = rel(page)
+    return SITE if r == "index.html" else SITE + r
+
+
+def resoudre(depuis: Path, lien: str) -> Path | None:
+    """Fichier visé par un lien interne, ou None si le lien sort du site."""
+    lien = lien.strip()
+    if not lien or lien.startswith(("#", "mailto:", "tel:", "javascript:", "data:")):
+        return None
+    u = urlparse(lien)
+    if u.scheme in ("http", "https"):
+        if u.netloc not in ("www.metadir.ch", "metadir.ch"):
+            return None
+        chemin = unquote(u.path).lstrip("/")
+        base = RACINE
+    elif lien.startswith("/"):
+        chemin, base = unquote(u.path).lstrip("/"), RACINE
+    else:
+        chemin, base = unquote(u.path), depuis.parent
+    cible = (base / chemin).resolve()
+    if cible.is_dir() or chemin in ("", "/"):
+        cible = cible / "index.html"
+    return cible
+
+
+def sans_masque(texte: str) -> str:
+    """Retire les sections masquées (attribut hidden), scripts et styles."""
+    texte = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", texte)
+    texte = re.sub(r"(?is)<!--.*?-->", " ", texte)
+    texte = re.sub(r"(?is)<section\b[^>]*\bhidden\b[^>]*>.*?</section>", " ", texte)
+    return texte
+
+
+def types_ld(d) -> list[str]:
+    out: list[str] = []
+    if isinstance(d, dict):
+        t = d.get("@type")
+        if isinstance(t, str):
+            out.append(t)
+        elif isinstance(t, list):
+            out += t
+        for v in d.values():
+            out += types_ld(v)
+    elif isinstance(d, list):
+        for v in d:
+            out += types_ld(v)
+    return out
+
+
+def controler_image(page: str, fichier: Path | None, lien: str) -> None:
+    if fichier is None:
+        return
+    if not fichier.exists():
+        erreur(page, f"image introuvable : {lien}")
+    elif fichier.stat().st_size > POIDS_MAX:
+        erreur(page, f"image de {fichier.stat().st_size // 1024} Ko (300 au plus) : {lien} -> python outils/images.py")
+
+
+def main() -> int:
+    titres: dict[str, str] = {}
+    descriptions: dict[str, str] = {}
+    indexables: set[str] = set()
+
+    for page in pages():
+        nom = rel(page)
+        s = page.read_text(encoding="utf-8")
+        noindex = bool(re.search(r'<meta name="robots" content="[^"]*noindex', s))
+        if not noindex:
+            indexables.add(adresse(page))
+
+        # --- titre, description, H1
+        m = re.search(r"<title>(.*?)</title>", s, re.S)
+        titre = html.unescape(m.group(1).strip()) if m else ""
+        m = re.search(r'<meta name="description" content="([^"]*)"', s)
+        description = html.unescape(m.group(1)) if m else ""
+        if not noindex:
+            for p in problemes_titre(titre) + problemes_description(description):
+                erreur(nom, p)
+            if titre in titres:
+                erreur(nom, f"titre identique à {titres[titre]}")
+            if description and description in descriptions:
+                erreur(nom, f"description identique à {descriptions[description]}")
+            titres.setdefault(titre, nom)
+            descriptions.setdefault(description, nom)
+        nb_h1 = len(re.findall(r"<h1\b", s))
+        if nb_h1 != 1:
+            erreur(nom, f"{nb_h1} H1 (1 attendu)")
+
+        # --- canonique et og:url
+        if not noindex:
+            m = re.search(r'<link rel="canonical" href="([^"]*)"', s)
+            if not m or m.group(1) != adresse(page):
+                erreur(nom, f"canonique {m.group(1) if m else 'absente'} au lieu de {adresse(page)}")
+            m = re.search(r'<meta property="og:url" content="([^"]*)"', s)
+            if m and m.group(1) != adresse(page):
+                erreur(nom, f"og:url {m.group(1)} au lieu de {adresse(page)}")
+
+        # --- liens internes
+        for lien in re.findall(r'<a\b[^>]*\bhref="([^"]*)"', s):
+            if re.search(r"(^|/)index\.html", lien):
+                erreur(nom, f"lien vers index.html ({lien}) : écrire « / »")
+                continue
+            cible = resoudre(page, lien)
+            if cible is not None and not cible.exists():
+                erreur(nom, f"lien cassé : {lien}")
+
+        # --- images : poids, existence, chargement
+        for lien in re.findall(r"""<img\b[^>]*\bsrc=["']([^"']*)["']""", s):
+            controler_image(nom, resoudre(page, lien), lien)
+        for lien in re.findall(r'data-bg="([^"]*)"', s):
+            controler_image(nom, resoudre(page, lien), lien)
+        for lien in re.findall(r'<link rel="preload" as="image" href="([^"]*)"', s):
+            controler_image(nom, resoudre(page, lien), lien)
+        for lien in re.findall(r"url\(['\"]?([^'\")]+)['\"]?\)", s):
+            controler_image(nom, resoudre(page, lien), lien)
+        for lien in re.findall(r'<meta property="og:image" content="([^"]*)"', s):
+            controler_image(nom, resoudre(page, lien), lien)
+        for balise in re.findall(r'<[a-z]+\b[^>]*style="[^"]*background-image[^"]*"[^>]*>', s, re.I):
+            if not re.search(r'class="[^"]*hero', balise):
+                erreur(nom, f"fond d'image chargé d'office hors bandeau (passer en data-bg) : {balise[:90]}")
+        entete_fin = s.find("</header>")
+        for m in re.finditer(r"<img\b[^>]*>", s):
+            balise = m.group(0)
+            if not re.search(r"\balt=", balise):
+                erreur(nom, f"image sans attribut alt : {balise[:90]}")
+            differable = m.start() > entete_fin and not re.search(r"hero|banner-calque|logos-", balise)
+            if differable and 'loading="lazy"' not in balise:
+                erreur(nom, f'image sans loading="lazy" : {balise[:90]}')
+
+        # --- données structurées
+        types: list[str] = []
+        for bloc in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
+            try:
+                types += types_ld(json.loads(bloc))
+            except json.JSONDecodeError as e:
+                erreur(nom, f"données structurées illisibles : {e}")
+        if not noindex:
+            if nom == "index.html":
+                if not {"LocalBusiness", "HomeAndConstructionBusiness"} & set(types):
+                    erreur(nom, "données structurées de l'entreprise absentes")
+            elif "BreadcrumbList" not in types:
+                erreur(nom, "fil d'Ariane (BreadcrumbList) absent des données structurées")
+            if nom in ("services/garde-corps.html", "services/facades.html", "services/structures.html") and "Service" not in types:
+                erreur(nom, "données structurées Service absentes")
+
+        # --- textes de remplissage visibles
+        visible = html.unescape(re.sub(r"<[^>]+>", " ", sans_masque(s)))
+        for t in sorted(set(REMPLISSAGE.findall(visible))):
+            erreur(nom, f"texte de remplissage visible : « {t} »")
+
+    # --- feuille de style et script
+    for fichier in (RACINE / "css/style.css", RACINE / "js/site.js"):
+        texte = fichier.read_text(encoding="utf-8")
+        for lien in re.findall(r"url\(['\"]?([^'\")]+)['\"]?\)", texte):
+            if lien.startswith(("http", "data:")) or "foo.svg" in lien:
+                continue
+            controler_image(rel(fichier), resoudre(fichier, lien), lien)
+
+    # --- sitemap et robots
+    plan = RACINE / "sitemap.xml"
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    locs = {e.text.strip() for e in ET.parse(plan).getroot().findall("s:url/s:loc", ns)}
+    for u in sorted(indexables - locs):
+        erreur("sitemap.xml", f"page indexable absente : {u}")
+    for u in sorted(locs - indexables):
+        erreur("sitemap.xml", f"adresse sans page indexable : {u}")
+    if "Sitemap: https://www.metadir.ch/sitemap.xml" not in (RACINE / "robots.txt").read_text(encoding="utf-8"):
+        erreur("robots.txt", "ligne Sitemap absente")
+
+    # --- redirection de /index.html
+    vercel = RACINE / "vercel.json"
+    config = json.loads(vercel.read_text(encoding="utf-8")) if vercel.exists() else {}
+    if not any(r.get("source") == "/index.html" and r.get("destination") == "/" for r in config.get("redirects", [])):
+        erreur("vercel.json", "redirection /index.html -> / absente")
+
+    if erreurs:
+        print(f"{len(erreurs)} défaut(s) :")
+        for e in erreurs:
+            print(" -", e)
+        return 1
+    print(f"Contrôle réussi : {len(pages())} pages, {len(indexables)} indexables, aucune image de plus de 300 Ko.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

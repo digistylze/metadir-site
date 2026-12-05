@@ -1,0 +1,21 @@
+name: Contrôle du site
+
+# Échoue (croix rouge) si un défaut corrigé le 5.12.2026 revient :
+# images trop lourdes, titres ou descriptions coupés, liens cassés,
+# sitemap incomplet, données structurées manquantes, textes de remplissage.
+# Détail et correctifs : outils/controle.py, outils/images.py.
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Contrôle SEO et poids des pages
+        run: python outils/controle.py

@@ -5151,7 +5151,7 @@ p {
 .process-section__bg {
   position: absolute;
   inset: 0;
-  background-image: var(--process-bg, url('../assets/img/process-bg.jpg'));
+  background-image: var(--process-bg, url('../assets/img/process-bg.webp'));
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -5741,7 +5741,7 @@ p {
   margin: 0;
   text-align: center;
 
-  background-image: url('../assets/img/facades-innovantes.png');
+  background-image: url('../assets/img/facades-innovantes.webp');
   background-size: 110% auto;
   background-position: center 40%;
   background-attachment: fixed;
