@@ -295,8 +295,9 @@ def main() -> int:
     # --- redirection de /index.html
     vercel = RACINE / "vercel.json"
     config = json.loads(vercel.read_text(encoding="utf-8")) if vercel.exists() else {}
-    if not any(r.get("source") == "/index.html" and r.get("destination") == "/" for r in config.get("redirects", [])):
-        erreur("vercel.json", "redirection /index.html -> / absente")
+    for source, destination in (("/index.html", "/"), ("/en/index.html", "/en/")):
+        if not any(r.get("source") == source and r.get("destination") == destination for r in config.get("redirects", [])):
+            erreur("vercel.json", f"redirection {source} -> {destination} absente")
 
     if erreurs:
         print(f"{len(erreurs)} défaut(s) :")
