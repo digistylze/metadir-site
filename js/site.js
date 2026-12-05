@@ -6,6 +6,10 @@
    - Stat counter animation
    ============================================= */
 
+/* Page language: the English pages (/en/) get English labels. */
+var METADIR_EN = document.documentElement.lang === 'en';
+function metadirT(fr, en) { return METADIR_EN ? en : fr; }
+
 /* ---------- 0. Synchronous setup (runs before first paint) ---------- */
 /* This script must be loaded at the end of <body> WITHOUT defer/async
    so the tagging below applies before the browser paints the DOM. */
@@ -568,7 +572,7 @@
         items.forEach(function (item, i) {
           var d = document.createElement('button');
           d.type = 'button';
-          d.setAttribute('aria-label', 'Carte ' + (i + 1));
+          d.setAttribute('aria-label', metadirT('Carte ', 'Card ') + (i + 1));
           d.addEventListener('click', function () {
             item.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
           });
@@ -918,10 +922,10 @@
       lb.setAttribute('role', 'dialog');
       lb.setAttribute('aria-modal', 'true');
       lb.innerHTML = ''
-        + '<button type="button" class="lightbox__close" aria-label="Fermer">&times;</button>'
-        + '<button type="button" class="lightbox__nav lightbox__nav--prev" aria-label="Précédent">&#8249;</button>'
+        + '<button type="button" class="lightbox__close" aria-label="' + metadirT('Fermer', 'Close') + '">&times;</button>'
+        + '<button type="button" class="lightbox__nav lightbox__nav--prev" aria-label="' + metadirT('Précédent', 'Previous') + '">&#8249;</button>'
         + '<img class="lightbox__img" alt="">'
-        + '<button type="button" class="lightbox__nav lightbox__nav--next" aria-label="Suivant">&#8250;</button>';
+        + '<button type="button" class="lightbox__nav lightbox__nav--next" aria-label="' + metadirT('Suivant', 'Next') + '">&#8250;</button>';
       document.body.appendChild(lb);
 
       var lbImg = lb.querySelector('.lightbox__img');
@@ -1168,7 +1172,7 @@
       option('tel:' + PHONE, PHONE_DISPLAY, 'phone', 'phone', ' role="menuitem"') +
       option('mailto:' + EMAIL, 'Email', 'mail', 'mail', ' role="menuitem"') +
     '</div>' +
-    '<button class="fab__main" type="button" aria-label="Nous contacter" aria-expanded="false" aria-haspopup="menu">' +
+    '<button class="fab__main" type="button" aria-label="' + metadirT('Nous contacter', 'Contact us') + '" aria-expanded="false" aria-haspopup="menu">' +
       '<span class="fab__pulse" aria-hidden="true"></span>' +
       '<span class="fab__main-icon" aria-hidden="true">' +
         '<svg class="fab__icon--bubble" viewBox="0 0 24 24">' + ICONS.bubble.replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</svg>' +

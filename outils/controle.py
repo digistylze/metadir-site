@@ -16,6 +16,12 @@ Défauts surveillés (corrigés le 5.12.2026, ils ne doivent pas revenir) :
 - données structurées illisibles ou manquantes (fil d'Ariane, entreprise, service) ;
 - texte de remplissage visible (« Prénom Nom », « Client satisfait », « Lorem »…).
 
+Version anglaise (/en/, ajoutée le 5.12.2026, produite par outils/anglais.py) :
+- page anglaise absente, pas à jour ou traduction manquante (outils/anglais.py verifier) ;
+- <html lang> faux, liens hreflang absents ou non réciproques entre FR et EN ;
+- page anglaise qui renvoie vers une page française (hors offres d'emploi et bouton FR) ;
+- texte français resté dans une page anglaise (texte visible, alt, title, aria-label, placeholder).
+
 Pour une nouvelle image : python outils/images.py (WebP de 250 Ko au plus).
 """
 from __future__ import annotations
@@ -34,7 +40,13 @@ from serp import problemes_description, problemes_titre  # noqa: E402
 RACINE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
 SITE = "https://www.metadir.ch/"
 POIDS_MAX = 300 * 1024
-REMPLISSAGE = re.compile(r"Prénom Nom|Client satisfait|Lorem ipsum|\bTODO\b|à compléter|XXX", re.I)
+REMPLISSAGE = re.compile(r"Prénom Nom|Client satisfait|First name Last name|Satisfied client|Lorem ipsum|\bTODO\b|à compléter|XXX", re.I)
+SERVICES = ("services/garde-corps.html", "services/facades.html", "services/structures.html",
+            "en/services/railings.html", "en/services/facades.html", "en/services/steel-structures.html")
+ACCUEILS = ("index.html", "en/index.html")
+OFFRES_EMPLOI = re.compile(r"^(jobs\.html|services/job-[\w-]+\.html)$")
+FRANCAIS = re.compile(r"[éèêëàâçùûôîÉÈÀ]|\b(?:le|la|les|des|du|une|et|est|pour|avec|nous|vous|votre|vos|notre|nos|sur|dans|qui|que|devis|garde-corps)\b", re.I)
+FRANCAIS_PERMIS = re.compile(r"Chemin des Clochettes|Office des autorisations de construire|Version française")
 
 erreurs: list[str] = []
 
@@ -44,7 +56,8 @@ def erreur(page: str, message: str) -> None:
 
 
 def pages() -> list[Path]:
-    return sorted(RACINE.glob("*.html")) + sorted((RACINE / "services").glob("*.html"))
+    return (sorted(RACINE.glob("*.html")) + sorted((RACINE / "services").glob("*.html"))
+            + sorted((RACINE / "en").glob("*.html")) + sorted((RACINE / "en" / "services").glob("*.html")))
 
 
 def rel(p: Path) -> str:
@@ -53,7 +66,60 @@ def rel(p: Path) -> str:
 
 def adresse(page: Path) -> str:
     r = rel(page)
-    return SITE if r == "index.html" else SITE + r
+    return SITE if r == "index.html" else SITE + "en/" if r == "en/index.html" else SITE + r
+
+
+def restes_francais(texte: str) -> list[str]:
+    """Mots ou lettres françaises d'un texte anglais (expressions permises retirées)."""
+    return sorted(set(m.group(0) for m in FRANCAIS.finditer(FRANCAIS_PERMIS.sub(" ", texte))))
+
+
+def controler_bilingue(pages_html: dict[str, str]) -> None:
+    """Version anglaise : à jour, hreflang réciproques, langue, liens et restes de français."""
+    import anglais  # noqa: PLC0415
+
+    if RACINE == Path(__file__).resolve().parent.parent:
+        for d in anglais.verifier():
+            erreur("outils/anglais.py", d)
+    par_adresse = {adresse(RACINE / n): n for n in pages_html}
+    for nom, s in pages_html.items():
+        anglaise = nom.startswith("en/")
+        m = re.search(r'<html\b[^>]*\blang="([^"]*)"', s)
+        attendu = "en" if anglaise else "fr"
+        if not m or m.group(1) != attendu:
+            erreur(nom, f'<html lang="{m.group(1) if m else ""}"> au lieu de "{attendu}"')
+        alternes = dict(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"', s))
+        if anglaise and not alternes:
+            erreur(nom, "liens hreflang absents")
+        if alternes:
+            if set(alternes) != {"fr", "en", "x-default"} or alternes["x-default"] != alternes["fr"]:
+                erreur(nom, f"hreflang incomplets : {alternes}")
+            if adresse(RACINE / nom) not in alternes.values():
+                erreur(nom, "hreflang sans l'adresse de la page elle-même")
+            for url in set(alternes.values()):
+                autre = par_adresse.get(url)
+                if autre is None:
+                    erreur(nom, f"hreflang vers une page absente : {url}")
+                elif dict(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"', pages_html[autre])) != alternes:
+                    erreur(nom, f"hreflang non réciproques avec {autre}")
+        if not anglaise:
+            continue
+        page = RACINE / nom
+        for balise in re.findall(r"<a\b[^>]*>", s):
+            m = re.search(r'\bhref="([^"]*)"', balise)
+            if not m or "header__lang" in balise:
+                continue
+            cible = resoudre(page, html.unescape(m.group(1)))
+            if cible is None or cible.suffix != ".html" or not cible.is_relative_to(RACINE):
+                continue
+            visee = rel(cible)
+            if not visee.startswith("en/") and not OFFRES_EMPLOI.match(visee):
+                erreur(nom, f"lien vers une page française : {m.group(1)}")
+        visible = html.unescape(re.sub(r"<[^>]+>", " ", sans_masque(s)))
+        attributs = " ".join(html.unescape(v) for v in re.findall(r'\b(?:alt|title|aria-label|placeholder)="([^"]*)"', s))
+        titre_meta = " ".join(html.unescape(v) for v in re.findall(r'<meta (?:name|property)="(?:description|og:title|og:description|keywords)" content="([^"]*)"', s))
+        for mot in restes_francais(visible + " " + attributs + " " + titre_meta):
+            erreur(nom, f"texte français dans la page anglaise : « {mot} »")
 
 
 def resoudre(depuis: Path, lien: str) -> Path | None:
@@ -114,10 +180,12 @@ def main() -> int:
     titres: dict[str, str] = {}
     descriptions: dict[str, str] = {}
     indexables: set[str] = set()
+    pages_html: dict[str, str] = {}
 
     for page in pages():
         nom = rel(page)
         s = page.read_text(encoding="utf-8")
+        pages_html[nom] = s
         noindex = bool(re.search(r'<meta name="robots" content="[^"]*noindex', s))
         if not noindex:
             indexables.add(adresse(page))
@@ -189,18 +257,21 @@ def main() -> int:
             except json.JSONDecodeError as e:
                 erreur(nom, f"données structurées illisibles : {e}")
         if not noindex:
-            if nom == "index.html":
+            if nom in ACCUEILS:
                 if not {"LocalBusiness", "HomeAndConstructionBusiness"} & set(types):
                     erreur(nom, "données structurées de l'entreprise absentes")
             elif "BreadcrumbList" not in types:
                 erreur(nom, "fil d'Ariane (BreadcrumbList) absent des données structurées")
-            if nom in ("services/garde-corps.html", "services/facades.html", "services/structures.html") and "Service" not in types:
+            if nom in SERVICES and "Service" not in types:
                 erreur(nom, "données structurées Service absentes")
 
         # --- textes de remplissage visibles
         visible = html.unescape(re.sub(r"<[^>]+>", " ", sans_masque(s)))
         for t in sorted(set(REMPLISSAGE.findall(visible))):
             erreur(nom, f"texte de remplissage visible : « {t} »")
+
+    # --- version anglaise
+    controler_bilingue(pages_html)
 
     # --- feuille de style et script
     for fichier in (RACINE / "css/style.css", RACINE / "js/site.js"):

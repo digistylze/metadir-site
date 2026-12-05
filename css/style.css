@@ -564,6 +564,38 @@ p {
   }
 }
 
+/* Language switcher (FR / EN), placed just before the header CTA */
+.header__lang {
+  margin-left: auto;
+  margin-right: 18px;
+  padding: 8px 4px;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff;
+  opacity: 0.85;
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.header__lang:hover,
+.header__lang:focus-visible {
+  color: var(--color-accent);
+  opacity: 1;
+}
+
+.header__lang + .header__cta {
+  margin-left: 0;
+}
+
+@media (max-width: 640px) {
+  .header__lang {
+    margin-right: 10px;
+    font-size: 0.65rem;
+  }
+}
+
 /* Burger menu - always visible */
 .header__burger {
   display: flex;

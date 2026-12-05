@@ -3,6 +3,8 @@ name: Contrôle du site
 # Échoue (croix rouge) si un défaut corrigé le 5.12.2026 revient :
 # images trop lourdes, titres ou descriptions coupés, liens cassés,
 # sitemap incomplet, données structurées manquantes, textes de remplissage.
+# Depuis le lot 2 : version anglaise (/en/) à jour, hreflang réciproques,
+# aucun texte français ni lien vers une page française dans les pages anglaises.
 # Détail et correctifs : outils/controle.py, outils/images.py.
 
 on:
