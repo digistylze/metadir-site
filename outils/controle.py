@@ -40,6 +40,19 @@ Lot UI/UX (5.12.2026) :
   où un chemin relatif ne se charge plus et la page perd sa mise en forme ;
 - menu, bouton flottant, fenêtre « Quitter la page ? » et bouton d'en-tête revenus
   à leur ancien comportement (voir controler_ui).
+
+Contrôle complet du 26.12.2026 (voir controler_textes et controler_reglages) :
+- année écrite en dur dans le pied de page, un titre de page ou un intertitre
+  (« © 2026 » devient faux au 1er janvier) ;
+- tiret long ou demi-cadratin dans un texte public, balises, données structurées
+  et textes des scripts compris (l'objet des e-mails reçus par l'entreprise excepté) ;
+- « flat » dans l'anglais du site (écrire « apartment » ; « flat roof » reste permis) ;
+- délai de réponse contradictoire : la réponse est promise sous 24 h, le devis sous 48 h ;
+- page indexable de moins de 150 mots (la page Services en avait 102) ;
+- polices sans repli à la bonne largeur : les titres changeaient de nombre de lignes à
+  l'arrivée des polices (CLS de 0,30 sur /services/facades-metalliques, 0,1 au plus) ;
+- images de /assets/ servies sans durée de cache (vercel.json).
+
 Le rendu (débordement, cibles tactiles, contrastes, boutons du bandeau visibles en
 moins d'une seconde, formulaire de bout en bout) se teste dans un navigateur :
 node outils/ui-test.mjs <adresse du site> (voir l'en-tête du fichier).
@@ -78,6 +91,11 @@ ACCUEILS = ("index.html", "en/index.html")
 OFFRES_EMPLOI = re.compile(r"^(jobs\.html|jobs/[\w-]+\.html)$")
 FRANCAIS = re.compile(r"[éèêëàâçùûôîÉÈÀ]|\b(?:le|la|les|des|du|une|et|est|pour|avec|nous|vous|votre|vos|notre|nos|sur|dans|qui|que|devis|garde-corps)\b", re.I)
 FRANCAIS_PERMIS = re.compile(r"Chemin des Clochettes|Office des autorisations de construire|Version française")
+MOTS_MIN = 150
+ANNEE = re.compile(r"\b20\d\d\b")
+TIRET_LONG = re.compile("[\u2013\u2014]")  # demi-cadratin et cadratin
+FLAT = re.compile(r"\bflats?\b(?! (?:roof|bar|steel|sheet|panel|surface)s?\b)", re.I)
+DELAI_REPONSE = re.compile(r"\b(?:réponse|répond\w*|repl(?:y|ies)|respon[ds]e?s?) (?:sous|en|within|in) 48\b", re.I)
 
 erreurs: list[str] = []
 
@@ -198,6 +216,92 @@ def types_ld(d) -> list[str]:
         for v in d:
             out += types_ld(v)
     return out
+
+
+def chaines_ld(d) -> list[str]:
+    """Toutes les valeurs de texte des données structurées."""
+    if isinstance(d, dict):
+        return [t for v in d.values() for t in chaines_ld(v)]
+    if isinstance(d, list):
+        return [t for v in d for t in chaines_ld(v)]
+    return [d] if isinstance(d, str) else []
+
+
+def textes_script(code: str) -> list[str]:
+    """Textes d'un script, commentaires ignorés, sauf l'objet des e-mails envoyés à l'entreprise."""
+    import anglais  # noqa: PLC0415
+
+    return [anglais.texte_js(contenu) for debut, _, _, contenu in anglais.chaines_js(code)
+            if not re.search(r"""['"]_subject['"]\s*,\s*$""", code[max(0, debut - 30):debut])]
+
+
+def textes_publics(s: str) -> list[str]:
+    """Ce que lisent les visiteurs et Google : texte, attributs, titre, descriptions, données structurées, scripts."""
+    visible = sans_masque(s)
+    textes = [html.unescape(ligne) for ligne in re.sub(r"<[^>]+>", " ", visible).split("\n")]
+    textes += [html.unescape(v) for v in re.findall(r'\b(?:alt|title|aria-label|placeholder|data-label)="([^"]*)"', visible)]
+    textes += [html.unescape(v) for v in re.findall(r'<meta (?:name|property)="(?:description|keywords|og:[\w:]+|twitter:[\w:]+)" content="([^"]*)"', s)]
+    for ouverture, code in re.findall(r"(?is)<script\b([^>]*)>(.*?)</script>", s):
+        if "ld+json" in ouverture:
+            try:
+                textes += chaines_ld(json.loads(code))
+            except json.JSONDecodeError:
+                pass  # signalé avec les données structurées
+        else:
+            textes += textes_script(code)
+    return [re.sub(r"\s+", " ", x).strip() for x in textes if x.strip()]
+
+
+def controler_textes(pages_html: dict[str, str]) -> None:
+    """Défauts de texte corrigés le 26.12.2026 : ils ne doivent pas revenir."""
+    for nom, s in pages_html.items():
+        textes = textes_publics(s)
+        pied = re.search(r'(?s)<footer class="footer">.*?</footer>', s)
+        titres = re.findall(r"(?s)<(?:title|h[1-6])\b[^>]*>(.*?)</(?:title|h[1-6])>", sans_masque(s))
+        titres += re.findall(r'<meta property="og:title" content="([^"]*)"', s)
+        for lieu, contenus in (("le pied de page", [pied.group(0)] if pied else []), ("un titre", titres)):
+            for contenu in contenus:
+                texte = html.unescape(re.sub(r"<[^>]+>", " ", contenu))
+                for annee in sorted(set(ANNEE.findall(texte))):
+                    erreur(nom, f"année {annee} écrite en dur dans {lieu} : elle sera fausse au 1er janvier (la retirer)")
+        for texte in dict.fromkeys(x for x in textes if TIRET_LONG.search(x)):
+            i = TIRET_LONG.search(texte).start()
+            erreur(nom, f"tiret long dans un texte public (virgule, deux-points ou « à ») : « {texte[max(0, i - 40):i + 40].strip()} »")
+        if nom.startswith("en/"):
+            for texte in dict.fromkeys(x for x in textes if FLAT.search(x)):
+                i = FLAT.search(texte).start()
+                erreur(nom, f"« flat » dans l'anglais (écrire « apartment ») : « {texte[max(0, i - 40):i + 30].strip()} »")
+        titre = re.search(r"<title>(.*?)</title>", s, re.S)
+        for texte in [titre.group(1)] * bool(titre) + re.findall(r'<meta (?:name|property)="(?:description|og:title|og:description)" content="([^"]*)"', s):
+            if DELAI_REPONSE.search(html.unescape(texte)):
+                erreur(nom, f"délai contradictoire (réponse sous 24 h, devis chiffré sous 48 h) : « {html.unescape(texte)} »")
+        corps = re.search(r'(?s)<main id="contenu">(.*?)</main>', s)
+        if corps and not re.search(r'<meta name="robots" content="[^"]*noindex', s):
+            mots = len(re.findall(r"[\w’'-]+", html.unescape(re.sub(r"<[^>]+>", " ", sans_masque(corps.group(1))))))
+            if mots < MOTS_MIN:
+                erreur(nom, f"page indexable de {mots} mots ({MOTS_MIN} au moins)")
+    script = (RACINE / "js/site.js").read_text(encoding="utf-8")
+    for texte in textes_script(script):
+        if TIRET_LONG.search(texte):
+            erreur("js/site.js", f"tiret long dans un texte public : « {texte.strip()[:80]} »")
+
+
+def controler_reglages() -> None:
+    """Polices de repli (décalage du titre à l'ouverture) et durée de cache des images."""
+    style = (RACINE / "css/style.css").read_text(encoding="utf-8")
+    for variable, police in (("--font-heading", "General Sans"), ("--font-body", "Inter")):
+        m = re.search(re.escape(variable) + r":\s*([^;]+);", style)
+        pile = [p.strip(" '\"") for p in m.group(1).split(",")] if m else []
+        if pile[:2] != [police, police + " repli"]:
+            erreur("css/style.css", f"{variable} sans « {police} repli » juste après « {police} » : le texte saute à l'arrivée de la police")
+        if not re.search(r"@font-face\s*\{[^}]*font-family:\s*['\"]" + re.escape(police) + r" repli['\"][^}]*local\(", style):
+            erreur("css/style.css", f"police « {police} repli » absente (@font-face avec local())")
+    vercel = RACINE / "vercel.json"
+    config = json.loads(vercel.read_text(encoding="utf-8")) if vercel.exists() else {}
+    durees = [int(d) for r in config.get("headers", []) if r.get("source", "").startswith("/assets/")
+              for h in r.get("headers", []) if h.get("key", "").lower() == "cache-control" for d in re.findall(r"max-age=(\d+)", h.get("value", ""))]
+    if not durees or max(durees) < 86400:
+        erreur("vercel.json", "images de /assets/ sans durée de cache : redemandées à chaque page (headers, Cache-Control, un jour au moins)")
 
 
 def controler_image(page: str, fichier: Path | None, lien: str) -> None:
@@ -402,6 +506,10 @@ def main() -> int:
 
     # --- lot UI/UX : accès clavier, pied de page unique, formulaires
     controler_ui(pages_html)
+
+    # --- contrôle complet du 26.12.2026 : textes datés, tirets longs, anglais, polices, cache
+    controler_textes(pages_html)
+    controler_reglages()
 
     # --- feuille de style et script
     for fichier in (RACINE / "css/style.css", RACINE / "js/site.js"):

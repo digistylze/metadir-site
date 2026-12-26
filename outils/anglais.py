@@ -49,7 +49,7 @@ LIENS_EXTERNES = {
 }
 
 INLINE = {"a", "span", "strong", "em", "b", "i", "br", "small", "sup", "sub", "u", "abbr", "mark", "q", "cite", "time"}
-ATTR_TEXTE = ("alt", "title", "aria-label", "placeholder")
+ATTR_TEXTE = ("alt", "title", "aria-label", "placeholder", "data-label")  # data-label : légende des photos de matériaux
 META_TEXTE = {"description", "keywords", "geo.placename", "og:title", "og:description", "og:site_name", "twitter:title", "twitter:description"}
 ATTR_URL = ("href", "src", "data-bg", "action", "poster")
 BALISE_MOTIF = r"""<[a-zA-Z/!](?:[^>"']|"[^"]*"|'[^']*')*>"""

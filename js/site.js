@@ -1456,7 +1456,7 @@ window.sendToFormspree = function (formData, callbacks) {
           b.setAttribute('role', 'region');
           var section = b.closest('section');
           var titre = section && section.querySelector('h2');
-          b.setAttribute('aria-label', (titre ? titre.textContent.replace(/\s+/g, ' ').trim() + ' — ' : '') + metadirT('faire défiler', 'scroll'));
+          b.setAttribute('aria-label', (titre ? titre.textContent.replace(/\s+/g, ' ').trim() + ' : ' : '') + metadirT('faire défiler', 'scroll'));
           b.dataset.bandeClavier = '1';
         }
       } else if (b.dataset.bandeClavier) {

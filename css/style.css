@@ -8,6 +8,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 @import url('https://api.fontshare.com/v2/css?f[]=general-sans@500,600,700&display=swap');
 
+/* Polices de repli à la largeur des vraies : sans elles, les titres changeaient de nombre de
+   lignes à l'arrivée des polices (CLS de 0,34 sur /services/facades-metalliques ; 0,1 au plus).
+   Arial : Windows, macOS, iOS ; Roboto : Android. Réglages choisis le 26.12.2026 en comptant, de
+   320 à 1920 px, les textes du premier écran qui changent de hauteur : à revoir si un H1 change. */
+@font-face { font-family: 'General Sans repli'; src: local('Arial Bold'), local('Arial-BoldMT'); font-weight: 500 700; size-adjust: 97%; }
+@font-face { font-family: 'Inter repli'; src: local('Arial'), local('ArialMT'); size-adjust: 104%; }
+@font-face { font-family: 'General Sans repli Android'; src: local('Roboto Bold'), local('Roboto-Bold'), local('Roboto'), local('Roboto-Regular'); font-weight: 500 700; size-adjust: 105%; }
+@font-face { font-family: 'Inter repli Android'; src: local('Roboto'), local('Roboto-Regular'); size-adjust: 108%; }
+@media (min-width: 1024px) {
+  @font-face { font-family: 'General Sans repli'; src: local('Arial Bold'), local('Arial-BoldMT'); font-weight: 500 700; }
+  @font-face { font-family: 'Inter repli'; src: local('Arial'), local('ArialMT'); size-adjust: 107%; }
+}
+
 /* --- CSS Variables — Brand palette : white / gray / black + orange --- */
 :root {
   /* Brand surfaces — exact code couleurs */
@@ -61,8 +74,8 @@
   --color-white: #ffffff;
   --color-orange: #fe9727;
 
-  --font-heading: 'General Sans', 'Inter', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  --font-heading: 'General Sans', 'General Sans repli', 'General Sans repli Android', system-ui, sans-serif;
+  --font-body: 'Inter', 'Inter repli', 'Inter repli Android', system-ui, sans-serif;
   --max-width: 1200px;
   --header-height: 80px;
   --radius: 0;
